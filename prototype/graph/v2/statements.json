@@ -20,7 +20,12 @@
     "6Uv5vzaIird": "Schaden Ketonkörper?",
     "6NfnZXpvwcH": "Behandlung",
     "5vyKLEsbKGq": "Indikation",
-    "6JzcgjdDi03": "Welche?"
+    "6JzcgjdDi03": "Welche?",
+    "6b3eTUYgXuR": "Hungerzustand",
+    "5bus2JvrRca": "Schwangerschaft",
+    "5VogwchTsH6": "schwere Erkrankung bei Typ-1-Diabetes",
+    "6kzDZXIiGO9": "Insulinmangel",
+    "5mFnZwJWLDh": "SGLT2-Inhibitor"
   },
   "concepts": [
     {"name": "Ketonkörper", "type": "Substance", "unconfirmed_aliases": ["Ketone"]},
@@ -96,7 +101,17 @@
     {"name": "Ausgleich des Insulinmangels", "type": "Intervention"},
     {"name": "Azidoseausgleich", "type": "Intervention", "aliases": ["Ausgleich der Azidose"]},
     {"name": "Behandlung der Grunderkrankung", "type": "Intervention", "normalized_from": "eine Grunderkrankung, behandelt werden"},
-    {"name": "Sicherstellung eines adäquaten Kohlenhydratstoffwechsels", "type": "Intervention"}
+    {"name": "Sicherstellung eines adäquaten Kohlenhydratstoffwechsels", "type": "Intervention"},
+    {"name": "Glukose", "type": "Substance"},
+    {"name": "Glukosenachschub", "type": "Process"},
+    {"name": "Deckung des Energiebedarfs aus Lipiden", "type": "Process"},
+    {"name": "Hungerzustand", "type": "Condition"},
+    {"name": "Auslassen von Insulininjektionen", "type": "Condition"},
+    {"name": "Degeneration von Insulin", "type": "Condition"},
+    {"name": "Hitze", "type": "Condition"},
+    {"name": "Einfrieren", "type": "Condition"},
+    {"name": "Defekt eines Pens", "type": "Condition"},
+    {"name": "Störung des intrazellulären Glukosestoffwechsels", "type": "Condition"}
   ],
   "statements": [
     {"id": "S001", "predicate": "PRODUCES", "from_context": ["object"],
@@ -144,7 +159,8 @@
      "text": "Oxalacetat kommt aus dem Glukosestoffwechsel.",
      "evidence": [
        {"segment": "5ZlPsCVms7G", "quote": "wenn genügend Oxalacetat aus dem Glukosestoffwechsel vorhanden ist"},
-       {"segment": "6QSSoACHHWX", "quote": "kommt aus dem Glukosestoffwechsel"}]},
+       {"segment": "6QSSoACHHWX", "quote": "kommt aus dem Glukosestoffwechsel"},
+       {"segment": "6b3eTUYgXuR", "quote": "einen verminderten Glukosestoffwechsel mit verminderter Bildung von Oxalacetat"}]},
     {"id": "S009", "predicate": "REQUIRES",
      "subject": {"concept": "Citratzyklus"}, "object": "Oxalacetat",
      "text": "Acetyl-CoA kann nur mit Oxalacetat über den Citratzyklus verstoffwechselt werden.",
@@ -158,7 +174,8 @@
      "evidence": [
        {"segment": "5ZlPsCVms7G", "quote": "wird das Acetyl-CoA mit dem Oxalacetat in die Leber aufgenommen und in den Zitratzyklus (ggf weiter zur Gluconeogenese) eingefügt"},
        {"segment": "6HoVlSquRDr", "quote": "kann weniger/kein Acetyl-CoA über den Citratzyklus verstoffwechselt werden"},
-       {"segment": "6QSSoACHHWX", "quote": "um Acetyl-CoA in den Zitronensäurezyklus einzuschleusen"}]},
+       {"segment": "6QSSoACHHWX", "quote": "um Acetyl-CoA in den Zitronensäurezyklus einzuschleusen"},
+       {"segment": "6HFIfXmkdKL:base", "quote": "weniger Acetyl-CoA in den Zitronensäurezyklus aufgenommen und verstoffwechselt werden kann"}]},
     {"id": "S011", "predicate": "CAUSES",
      "subject": {"concept": "Glukosemangel"}, "object": "Lipolyse",
      "text": "Unter Glukosemangel werden zur Energiegewinnung vermehrt Fettsäuren freigesetzt (Lipolyse).",
@@ -185,7 +202,8 @@
      "text": "Bei Störung des Glukosestoffwechsels steht weniger/kein Oxalacetat zur Verfügung.",
      "note": "The source spells 'Qxalacetat' here. The quote keeps the typo; a string match for MENTIONS would miss it.",
      "evidence": [
-       {"segment": "6HoVlSquRDr", "quote": "Wenn bei Störung des Glukosestoffwechsels weniger/kein Qxalacetat zur Verfügung steht"}]},
+       {"segment": "6HoVlSquRDr", "quote": "Wenn bei Störung des Glukosestoffwechsels weniger/kein Qxalacetat zur Verfügung steht"},
+       {"segment": "6HFIfXmkdKL:base", "quote": "Trotz der verschiedenen Ursachen führen die genannten Störungen des Glukosestoffwechsels jeweils zu einer geringeren Produktion von Oxalacetat"}]},
     {"id": "S016", "predicate": "CONVERTED_TO", "from_context": ["condition"],
      "subject": {"concept": "Acetyl-CoA"}, "object": "Acetessigsäure",
      "conditions": [{"concept": "Oxalacetat", "qualifier": "weniger/kein"}],
@@ -498,9 +516,10 @@
     {"id": "S066", "predicate": "INCREASES",
      "subject": {"concept": "Insulinmangel"}, "object": "Blutzucker",
      "text": "Der Insulinmangel bedingt durch die Blutzucker-Erhöhung die oben genannten Phänomene.",
-     "note": "The text names the Blutzucker-Erhöhung as the way in which the Insulinmangel acts; that the Insulinmangel raises the Blutzucker is read from that.",
+     "note": "The text names the Blutzucker-Erhöhung as the way in which the Insulinmangel acts; that the Insulinmangel raises the Blutzucker is read from that. On 1.2, 'Glukosewerte' is read as Blutzucker; the range 300-500 mg/dl belongs to the object and is lost, because an OBJECT edge carries no value constraint.",
      "evidence": [
-       {"segment": "65FhOzjnfyC:base", "quote": "Insulinmangels,\nder durch die Blutzucker-Erhöhung die oben genannten Phänomene"}]},
+       {"segment": "65FhOzjnfyC:base", "quote": "Insulinmangels,\nder durch die Blutzucker-Erhöhung die oben genannten Phänomene"},
+       {"segment": "6kzDZXIiGO9", "quote": "führt zu einer Störung des intrazellulären Glukosestoffwechsels mit mäßig erhöhten Glukosewerten\n(300-500 mg/dl bzw. 17,7-27,8 mmol/l)"}]},
     {"id": "S067", "predicate": "CAUSES", "from_context": ["subject"],
      "subject": {"concept": "Insulinmangel"}, "object": "Ketose",
      "conditions": [{"concept": "Unterdrückung der Lipolyse", "negated": true, "qualifier": "fehlende"}],
@@ -585,7 +604,86 @@
      "text": "Ausgleich der Azidose durch Sicherstellung eines adäquaten Kohlenhydratstoffwechsels.",
      "note": "Which lines belong under 'der Azidose durch' is a reading of the list; the nesting is lost in the extracted text.",
      "evidence": [
-       {"segment": "6RoGrExUjsT:base", "quote": "Sicherstellung eines adäquaten Kohlenhydratstoffwechsels"}]}
+       {"segment": "6RoGrExUjsT:base", "quote": "Sicherstellung eines adäquaten Kohlenhydratstoffwechsels"}]},
+    {"id": "S081", "predicate": "DECREASES",
+     "subject": {"concept": "Insulinmangel"}, "object": "Glukosestoffwechsel",
+     "text": "Ein Insulinmangel behindert den Glukosestoffwechsel.",
+     "evidence": [
+       {"segment": "6HFIfXmkdKL:base", "quote": "einen Insulinmangel, der den Glukosestoffwechsel behindert"}]},
+    {"id": "S082", "predicate": "INCREASES",
+     "subject": {"concept": "Insulinmangel"}, "object": "Lipolyse",
+     "text": "Ein Insulinmangel befördert die Lipolyse.",
+     "evidence": [
+       {"segment": "6HFIfXmkdKL:base", "quote": "einen Insulinmangel, der den Glukosestoffwechsel behindert und die Lipolyse befördert"}]},
+    {"id": "S083", "predicate": "DECREASES",
+     "subject": {"concept": "SGLT2-Inhibitor"}, "object": "Glukose",
+     "text": "Die Behandlung mit einem SGLT2-Inhibitor entzieht dem Organismus Glukose in relevanter Menge (bis zu 70 g pro Tag).",
+     "note": "The amount (bis zu 70 g pro Tag) belongs to the object. An OBJECT edge carries no value constraint, so the amount is kept only in the text.",
+     "evidence": [
+       {"segment": "5mFnZwJWLDh", "quote": "Die Behandlung mit einem SGLT2-Inhibitor entzieht dem Organismus Glukose in relevanter Menge (bis zu 70 g pro Tag)."},
+       {"segment": "6HFIfXmkdKL:base", "quote": "die Behandlung mit dem SGLT2-Inhibitor Glukose verliert"}]},
+    {"id": "S084", "predicate": "CONVERTED_TO",
+     "subject": {"concept": "Acetyl-CoA"}, "object": "Ketonkörper",
+     "conditions": [{"concept": "Oxalacetat", "qualifier": "geringere Produktion"}],
+     "modality": "muss",
+     "text": "Bei geringerer Produktion von Oxalacetat muss Acetyl-CoA zu Ketonkörpern abgebaut werden.",
+     "note": "S016 (2.2) states the same step with Acetessigsäure as the object.",
+     "evidence": [
+       {"segment": "6HFIfXmkdKL:base", "quote": "zu einer geringeren Produktion von Oxalacetat, sodass weniger Acetyl-CoA in den Zitronensäurezyklus aufgenommen und verstoffwechselt werden kann, sondern zu Ketonkörpern abgebaut werden muss"}]},
+    {"id": "S085", "predicate": "CAUSES",
+     "subject": {"concept": "Auslassen von Insulininjektionen"}, "object": "Insulinmangel",
+     "text": "Das Auslassen von Insulininjektionen führt zu Insulinmangel.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "Insulinmangel durch\nAuslassen von Insulininjektionen"}]},
+    {"id": "S086", "predicate": "CAUSES",
+     "subject": {"concept": "Degeneration von Insulin"}, "object": "Insulinmangel",
+     "text": "Die Degeneration von Insulin führt zu Insulinmangel.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "Insulinmangel durch\nAuslassen von Insulininjektionen\nDegeneration von Insulin"}]},
+    {"id": "S087", "predicate": "CAUSES",
+     "subject": {"concept": "Hitze"}, "object": "Degeneration von Insulin",
+     "text": "Insulin kann z. B. durch Hitze degenerieren.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "Degeneration von Insulin (z. B. durch Hitze oder Einfrieren)"}]},
+    {"id": "S088", "predicate": "CAUSES",
+     "subject": {"concept": "Einfrieren"}, "object": "Degeneration von Insulin",
+     "text": "Insulin kann z. B. durch Einfrieren degenerieren.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "Degeneration von Insulin (z. B. durch Hitze oder Einfrieren)"}]},
+    {"id": "S089", "predicate": "CAUSES",
+     "subject": {"concept": "Defekt eines Pens"}, "object": "Insulinmangel",
+     "text": "Der Defekt eines Pens führt zu Insulinmangel.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "Insulinmangel durch\nAuslassen von Insulininjektionen\nDegeneration von Insulin (z. B. durch Hitze oder Einfrieren)\nDefekt eines Pens"}]},
+    {"id": "S090", "predicate": "CAUSES", "from_context": ["subject"],
+     "subject": {"concept": "Insulinmangel"}, "object": "Störung des intrazellulären Glukosestoffwechsels",
+     "text": "Insulinmangel führt zu einer Störung des intrazellulären Glukosestoffwechsels.",
+     "evidence": [
+       {"segment": "6kzDZXIiGO9", "quote": "führt zu einer Störung des intrazellulären Glukosestoffwechsels"}]},
+    {"id": "S091", "predicate": "CAUSES",
+     "subject": {"concept": "Schwangerschaft"}, "object": "Hungerzustand",
+     "modality": "kann", "timing": "bereits über Nacht",
+     "text": "In der Schwangerschaft kann ein Hungerzustand bereits über Nacht entstehen.",
+     "note": "The source names no actor; Schwangerschaft is read as the subject, the situation in which the Hungerzustand arises.",
+     "evidence": [
+       {"segment": "5bus2JvrRca", "quote": "Hungerzustand kann in der Schwanger-schaft bereits über Nacht entstehen"}]},
+    {"id": "S092", "predicate": "CAUSES",
+     "subject": {"concept": "Hungerzustand"}, "object": "Deckung des Energiebedarfs aus Lipiden",
+     "conditions": [{"concept": "Schwangerschaft"}],
+     "text": "Ein Hungerzustand in der Schwangerschaft führt zur Deckung des Energiebedarfs aus Lipiden.",
+     "note": "'=>' is read as 'leads to'.",
+     "evidence": [
+       {"segment": "5bus2JvrRca", "quote": "Hungerzustand kann in der Schwanger-schaft bereits über Nacht entstehen => Deckung des Energiebedarfs aus Lipiden"}]},
+    {"id": "S093", "predicate": "DECREASES",
+     "subject": {"concept": "Hungerzustand"}, "object": "Glukosenachschub",
+     "text": "Der Hungerzustand bedingt einen niedrigeren Glukosenachschub.",
+     "evidence": [
+       {"segment": "6b3eTUYgXuR", "quote": "Der Hungerzustand bedingt einen niedrigeren Glukosenachschub"}]},
+    {"id": "S094", "predicate": "DECREASES",
+     "subject": {"concept": "Glukosenachschub", "qualifier": "niedriger"}, "object": "Glukosestoffwechsel",
+     "text": "Ein niedrigerer Glukosenachschub vermindert den Glukosestoffwechsel.",
+     "evidence": [
+       {"segment": "6b3eTUYgXuR", "quote": "einen niedrigeren Glukosenachschub\nund dadurch einen verminderten Glukosestoffwechsel"}]}
   ],
   "not_mapped": [
     {"segment": "5lDReta4qy3", "category": "no_predicate", "quote": "von der Acetyl-CoA und Oxalacetat abgeleitet werden",
@@ -637,6 +735,20 @@
     {"segment": "6RoGrExUjsT:base", "category": "no_predicate", "quote": "ggf. durch Insulinsubstitution\nggf. durch Glukosegabe",
      "reason": "One measure is carried out by another; no predicate. The nesting of the list is lost in the extracted text."},
     {"segment": "6JzcgjdDi03", "category": "not_extracted", "quote": "Wichtig ist, bei entsprechenden Rahmenbedingungen an die Möglichkeit dieser Entgleisung zu denken",
-     "reason": "Restates S072 using references only."}
+     "reason": "Restates S072 using references only."},
+    {"segment": "5ovCLr88si4:base", "category": "not_extracted", "quote": "In welchen Situationen können Ketonkörper auftreten?",
+     "reason": "Knowledge check: which options are correct is only in the answer key, not in the slide text. Slide 1.2 explains the situations."},
+    {"segment": "6HFIfXmkdKL:base", "category": "not_extracted", "quote": "Alle Situationen haben gemeinsam, dass\ndie Energiegewinnung aus Fetten erfolgt,",
+     "reason": "Refers to the answers of the knowledge check on 1.1 without naming them."},
+    {"segment": "6HFIfXmkdKL:base", "category": "no_predicate", "quote": "während der Kohlenhydratstoffwechsel durch\ngeringen Glukosenachschub beeinflusst ist\neinen erhöhten Energiebedarf beeinflusst ist, der in der Nüchternphase nur aus dem Lipidstoffwechsel unterstützt werden kann,\neine schwere Erkrankung bei einem Menschen mit einem Insulinmangel-Diabetes massiv gestört ist (siehe auch 4)",
+     "reason": "Each line completes the sentence for one numbered button of the graphic; which line belongs to which situation is only in the layout. 'beeinflusst' names no direction."},
+    {"segment": "6HFIfXmkdKL:base", "category": "not_a_relation", "quote": "dadurch erforderliche Kofaktoren für die Verstoffwechslung von Zwischenprodukten des Fettstoffwechsels im Organismus fehlen",
+     "reason": "The cofactors are not named, and the cause is another statement (S083)."},
+    {"segment": "5mFnZwJWLDh", "category": "no_predicate", "quote": "Bei dieser Ketoseform sind die Blutzuckerwerte oft nur geringgradig erhöht (knapp über 200 mg/dl oder 11,1 mmol/l).",
+     "reason": "Describes the value typical of a condition. INDICATES runs from the value to the condition; S072 (5.4) states that direction."},
+    {"segment": "5VogwchTsH6", "category": "signature", "quote": "Massive Erhöhung des Insulinbedarfs durch eine schwere Erkrankung",
+     "reason": "INCREASES fits, but Insulinbedarf is a need, not a substance, test or process."},
+    {"segment": "5VogwchTsH6", "category": "no_predicate", "quote": "entspricht beim Menschen mit Typ1-Diabetes einem relativen, aber relevanten Insulinmangel",
+     "reason": "'entspricht' equates one state with another; no predicate."}
   ]
 }
