@@ -929,6 +929,22 @@
     {"segment": "6WUflbGCQE6:base", "category": "not_a_relation", "quote": "Ergebnis: Aceton negativ /+/++/+++ (semiquantitativ)",
      "reason": "Scale of the result; no second concept. The line names Aceton under the heading 'Acetoacetat im Urin'."},
     {"segment": "6WUflbGCQE6:base", "category": "no_predicate", "quote": "Liefert aktuelle Situation\nMisst den Hauptmetaboliten\nWenig Beeinflussung durch andere Substanzen\nIn int. Leitlinien empfohlen",
-     "reason": "Properties of the serum test compared with the urine test; no predicate for a comparison."}
+     "reason": "Properties of the serum test compared with the urine test; no predicate for a comparison."},
+    {"segment": "5yPBrxMp2OF:base", "category": "not_extracted", "quote": "In diesem Schulungskurs werden Wissen und Handlungskompetenz zu folgenden Inhalten vermittelt:\nKetoazidose verstehen\nÜbersäuerung des Blutes\nRisikofaktoren für eine Ketoazidose kennen\nKetoazidose erkennen\nKörperliche Anzeichen erkennen\nKetonmessung im Blut und Urin\nKetoazidose behandeln\nInsulin spritzen\nFlüssigkeitsverlust ausgleichen\nMein pesönlicher Plan",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "61MshZFG2hx:base", "category": "not_extracted", "quote": "Erfahrungen und Erwartungen\nDiabetesbehandlung\nErfahrungen mit Ketoazidose oder erhöhten Ketonwerten\nTherapie mit SGLT2-Hemmern\nErwartungen\nKonkrete Erwartungen",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "61MshZFG2hx:base", "category": "not_extracted", "quote": "Darstellung der Pathophysiologie\nEntwicklung von Ketonkörpern\nUnterschiedliche Schweregrade der Stoffwechselentgleisung",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "5wCsNDPjQg7:base", "category": "not_extracted", "quote": "Persönliche Risikoeinschätzung\nGefährlichkeit von Ketoazidosen\nBesonderes Risiko für Ketoazidosen\nUrsachen für Stoffwechselentgleisungen\nallgemein\nPumpenspezifisch\nSGLT2-Hemmer",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "5wCsNDPjQg7:base", "category": "not_extracted", "quote": "Anzeichen einer Ketoazidose\nAufpassen bei SGLT2\nKetonmessung\nim Blut\nim Urin",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "5h1vmZbo2CA:base", "category": "not_extracted", "quote": "Behandlung der Ketoazidose\nGrundregeln der Korrektur\nWeitere wichtige Maßnahmen\nPhänomen der “eugkykämischen Ketoazidose”unter SGLT2-Hemmern\nFallbeispiel\nRichtige Behandlung – Unterstützung suchen",
+     "reason": "Agenda of the patient education course: headings without claims. The content of the course is only in images (0003, 5.3)."},
+    {"segment": "5ybdvscaQS3:base", "category": "not_a_relation", "quote": "Erfahrungsgemäßwissen die Betroffenen in einer Entgleisungssituation nicht mehr genau, wie die Therapie in einer Ketoazidose aussehen soll.",
+     "reason": "Says what affected people know in an emergency; no relation between concepts."},
+    {"segment": "5ybdvscaQS3:base", "category": "no_predicate", "quote": "Deshalb ist es sinnvoll, die erforderlichen Schritte für die Notfallsituation nicht nur theoretisch zu besprechen, sondern unter Normalbedingungen die Schritte individuell aufzuschreiben, die erforderlichen Dosen zu berechnen und schriftlich festzuhalten. Dazu dient der “persönliche Aktionsplan”.",
+     "reason": "Purpose of a measure prepared in advance under normal conditions. INDICATION_FOR would place it in the emergency itself."}
   ]
 }
