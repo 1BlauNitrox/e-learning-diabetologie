@@ -58,6 +58,40 @@ class ConstraintTest(unittest.TestCase):
         self.assertEqual(build_graph.constraint({}), "")
 
 
+class MentionsTest(unittest.TestCase):
+    CONCEPTS = [
+        {"name": "SGLT2-Inhibitor", "type": "Drug", "aliases": ["SGLT2-Hemmer"]},
+        {"name": "Glukose", "type": "Substance"},
+        {"name": "Glukosestoffwechsel", "type": "Process"},
+        {"name": "Blutzucker", "type": "Test", "aliases": ["BZ"], "unconfirmed_aliases": ["Glukosewerte"]},
+        {"name": "Übersäuerung", "type": "Condition"},
+    ]
+
+    def test_inflected_forms_and_aliases(self):
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "Therapie mit SGLT2-Hemmern"), ["SGLT2-Inhibitor"])
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "unter SGLT2-Inhibitoren"), ["SGLT2-Inhibitor"])
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "BZ-Werte um 200 mg/dl"), ["Blutzucker"])
+
+    def test_term_broken_across_lines(self):
+        concepts = [{"name": "Ausgleich des Flüssigkeitsverlustes", "type": "Intervention"}]
+        self.assertEqual(build_graph.mentions(concepts, "Ausgleich\ndes Flüssigkeitsverlustes"), [concepts[0]["name"]])
+
+    def test_compound_does_not_mention_its_first_part(self):
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "Störung des Glukosestoffwechsels"), ["Glukosestoffwechsel"])
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "entzieht dem Organismus Glukose"), ["Glukose"])
+
+    def test_normalised_concept_is_found_by_its_source_phrase(self):
+        concepts = [{"name": "Krankheitsgefühl", "type": "Finding", "normalized_from": "sich krank fühlt"}]
+        self.assertEqual(build_graph.mentions(concepts, "und der Betreffende sich krank fühlt,"), ["Krankheitsgefühl"])
+
+    def test_unconfirmed_alias_is_not_matched(self):
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "mäßig erhöhten Glukosewerten"), [])
+
+    def test_case_and_umlauts(self):
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "(= ÜBERSÄUERUNG)"), ["Übersäuerung"])
+        self.assertEqual(build_graph.mentions(self.CONCEPTS, "Ubersauerung"), [])
+
+
 class CheckTest(unittest.TestCase):
     def problems(self, change):
         mapping = copy.deepcopy(MAPPING)
@@ -156,7 +190,8 @@ class PrototypeGraphTest(unittest.TestCase):
 
     def test_edges_connect_only_the_node_types_of_the_model(self):
         allowed = {"SUBJECT": ("Statement", "Concept"), "OBJECT": ("Statement", "Concept"),
-                   "CONDITION": ("Statement", "Concept"), "EVIDENCE": ("Statement", "Segment")}
+                   "CONDITION": ("Statement", "Concept"), "EVIDENCE": ("Statement", "Segment"),
+                   "MENTIONS": ("Segment", "Concept")}
         order = ["Domain", "Course", "Section", "Slide", "Segment"]
         for e in self.edges:
             ends = (self.label(e["from"]), self.label(e["to"]))
@@ -178,6 +213,23 @@ class PrototypeGraphTest(unittest.TestCase):
         for node_id in self.nodes:
             if self.label(node_id) == "Concept":
                 self.assertIn(node_id, linked)
+
+    def slide_of(self, segment_id):
+        return next(e["from"] for e in self.edges if e["type"] == "CONTAINS" and e["to"] == segment_id)
+
+    def test_every_content_slide_has_a_statement_or_a_log_entry(self):
+        mapping = json.loads(build_graph.STATEMENTS.read_text(encoding="utf-8"))
+        covered = {self.slide_of(e["to"]) for e in self.edges if e["type"] == "EVIDENCE"}
+        covered |= {self.slide_of(entry["segment"]) for entry in mapping["not_mapped"]}
+        content = {n for n in self.nodes if self.label(n) == "Slide" and "number" in self.nodes[n]["props"]}
+        self.assertEqual(len(content), 18)
+        self.assertEqual(content - covered, set())
+
+    def test_mentions_index_only_content_slides(self):
+        sources = {e["from"] for e in self.edges if e["type"] == "MENTIONS"}
+        self.assertTrue(sources)
+        for segment_id in sources:
+            self.assertIn("number", self.nodes[self.slide_of(segment_id)]["props"])
 
     def test_threshold_of_slide_4_1(self):
         emergency = [e["from"] for e in self.edges if e["type"] == "OBJECT" and e["to"] == "concept:medizinischer Notfall"]

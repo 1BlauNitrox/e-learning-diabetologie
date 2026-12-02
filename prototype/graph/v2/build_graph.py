@@ -3,7 +3,8 @@
 The structure layer is derived from the extraction output. The content layer and its evidence come
 from the hand-made prototype/graph/v2/statements.json and are checked against the model: closed lists
 of concept types, predicates with their signatures, modalities and operators, and every quote verbatim
-in its segment. Nothing is written if the check finds a problem.
+in its segment. Nothing is written if the check finds a problem. MENTIONS, the index between the layers,
+is computed by matching concept names and aliases in the segments of content slides.
 
 Writes graph.json (nodes and edges, independent of any graph database) and viewer.html (interactive view).
 
@@ -56,6 +57,8 @@ CONCEPT_KEYS = {"name", "type", "aliases", "unconfirmed_aliases", "normalized_fr
 STATEMENT_KEYS = {"id", "predicate", "subject", "object", "conditions", "modality", "hedged", "timing",
                   "from_context", "text", "note", "evidence"}
 CONSTRAINT_KEYS = ["operator", "value", "value_max", "unit", "alt", "approx", "duration", "negated", "qualifier"]
+# German inflection endings a term may carry in the text ("SGLT2-Inhibitoren", "Ketonkörpern").
+INFLECTION = r"(?:e|en|er|ern|es|n|s)?"
 
 
 class Graph:
@@ -131,6 +134,26 @@ def identity(statement):
 
 def verbatim(quote, segment):
     return any(quote in block for block in segment["blocks"])
+
+
+def mention_pattern(concept):
+    """Matches the name, an alias or the source phrase of a normalised concept as a whole word, optionally
+    inflected. Unconfirmed aliases are left out.
+
+    A term must end at a word boundary, so that a compound ("Glukosestoffwechsel") does not mention the
+    concept its first part names (Glukose); the compound has its own concept where the material needs one.
+    """
+    terms = [concept["name"], *concept.get("aliases", [])]
+    terms += [concept["normalized_from"]] if "normalized_from" in concept else []
+    terms = sorted(terms, key=len, reverse=True)
+    # Lists on slides break lines inside a term ("Ausgleich des\nFlüssigkeitsverlustes").
+    escaped = [r"\s+".join(re.escape(word) for word in t.split()) for t in terms]
+    return re.compile(r"(?<!\w)(?:" + "|".join(escaped) + ")" + INFLECTION + r"(?!\w)", re.IGNORECASE)
+
+
+def mentions(concepts, text):
+    """Names of the concepts the text mentions, in the order of the concept list."""
+    return [c["name"] for c in concepts if mention_pattern(c).search(text)]
 
 
 def check(mapping, segments):
@@ -244,6 +267,16 @@ def build(extracted, mapping):
             g.edge("CONDITION", s["id"], concept_id(c["concept"]), **values(c))
         for e in s["evidence"]:
             g.edge("EVIDENCE", s["id"], e["segment"], quote=e["quote"])
+
+    # Only content slides are indexed: quiz, frame and chapter start slides are not extracted (rule 11),
+    # and the quiz is kept back as a test set.
+    for section in sections:
+        for slide in section["slides"]:
+            if not slide["number"]:
+                continue
+            for segment_id in slide["segments"]:
+                for name in mentions(mapping["concepts"], "\n".join(segments[segment_id]["blocks"])):
+                    g.edge("MENTIONS", segment_id, concept_id(name))
     return g
 
 
