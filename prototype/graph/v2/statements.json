@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-mapping of nine slides of Ketonkörper into the graph v2 model (docs/graph/v2.md). Not checked by a domain expert. Quotes are verbatim.",
+  "_comment": "Hand-mapping of the content slides of Ketonkörper into the graph v2 model (docs/graph/v2.md). Not checked by a domain expert. Quotes are verbatim.",
   "segment_titles": {
     "_comment": "Titles of pop-ups are assigned by hand: the extraction does not link a pop-up to its button yet.",
     "5ZlPsCVms7G": "Normalbedingungen",
