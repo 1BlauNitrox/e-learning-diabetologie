@@ -298,7 +298,11 @@ def viewer_data(g, notes):
         outgoing[e["from"]].append(e)
     number = lambda segment_id: node[parent[segment_id]]["props"].get("number")
     evidence = collections.Counter(e["to"] for e in g.edges if e["type"] == "EVIDENCE")
-    mapped_slides = sorted({number(segment_id) for segment_id in evidence})
+    content_slides = sorted(n["props"]["number"] for n in g.nodes if kind(n) == "slide" and "number" in n["props"])
+    mentioned = collections.defaultdict(list)
+    for e in g.edges:
+        if e["type"] == "MENTIONS":
+            mentioned[e["from"]].append(node[e["to"]]["props"]["name"])
 
     nodes, edges, compact = [], [], []
     concept_views = collections.defaultdict(set)
@@ -330,7 +334,7 @@ def viewer_data(g, notes):
             compact.append({"from": ends["SUBJECT"], "to": ends["OBJECT"], "label": p["predicate"], "statement": n["id"]})
         elif kind(n) != "concept":
             slide = n["id"] if kind(n) == "slide" else parent[n["id"]] if kind(n) == "segment" else None
-            views = ["structure"] + ([node[slide]["props"]["number"]] if slide and node[slide]["props"].get("number") in mapped_slides else [])
+            views = ["structure"] + ([node[slide]["props"]["number"]] if slide and "number" in node[slide]["props"] else [])
             title = p.get("title") or ""
             if kind(n) == "section":
                 title = (f"{p['chapter']} " if "chapter" in p else "") + (title or "(no menu title)")
@@ -344,12 +348,19 @@ def viewer_data(g, notes):
             if kind(n) == "slide":
                 entry.update(short=short(title, 26), label=f"Slide {p['number']}" if len(views) > 1 else short(title, 26))
             if kind(n) == "segment":
-                info.append(["Statements", str(evidence[n["id"]]) if len(views) > 1 else "slide not mapped yet"])
+                if len(views) > 1:
+                    info += [["Statements", str(evidence[n["id"]])], ["Mentions", ", ".join(mentioned[n["id"]]) or "none"]]
+                else:
+                    info.append(["Statements", "not extracted (quiz, frame or chapter start slide)"])
                 entry.update(short=p["kind"].replace("popup", "pop-up"), label=title.replace(" pop-up ", "\npop-up "),
                              mapped=n["id"] in evidence)
             nodes.append(entry)
     edges += [{"from": e["from"], "to": e["to"], "label": "CONTAINS", "kind": "contains"}
               for e in g.edges if e["type"] == "CONTAINS"]
+    for e in g.edges:
+        if e["type"] == "MENTIONS":
+            edges.append({"from": e["from"], "to": e["to"], "label": "MENTIONS", "kind": "mentions"})
+            concept_views[e["to"]].add(number(e["from"]))
     for n in g.nodes:
         if kind(n) == "concept":
             p = n["props"]
@@ -361,7 +372,7 @@ def viewer_data(g, notes):
             info.append(["Slides", ", ".join(sorted(concept_views[n["id"]]))])
             nodes.append({"id": n["id"], "label": p["name"], "kind": "concept",
                           "views": ["content"] + sorted(concept_views[n["id"]]), "info": info})
-    return {"nodes": nodes, "edges": edges, "compact": compact, "slides": mapped_slides}
+    return {"nodes": nodes, "edges": edges, "compact": compact, "slides": content_slides}
 
 
 def viewer(g, notes):
