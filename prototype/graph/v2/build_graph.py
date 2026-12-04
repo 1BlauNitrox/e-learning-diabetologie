@@ -3,7 +3,8 @@
 The structure layer is derived from the extraction output. The content layer and its evidence come
 from the hand-made prototype/graph/v2/statements.json and are checked against the model: closed lists
 of concept types, predicates with their signatures, modalities and operators, and every quote verbatim
-in its segment. Nothing is written if the check finds a problem.
+in its segment. Nothing is written if the check finds a problem. MENTIONS, the index between the layers,
+is computed by matching concept names and aliases in the segments of content slides.
 
 Writes graph.json (nodes and edges, independent of any graph database) and viewer.html (interactive view).
 
@@ -56,6 +57,8 @@ CONCEPT_KEYS = {"name", "type", "aliases", "unconfirmed_aliases", "normalized_fr
 STATEMENT_KEYS = {"id", "predicate", "subject", "object", "conditions", "modality", "hedged", "timing",
                   "from_context", "text", "note", "evidence"}
 CONSTRAINT_KEYS = ["operator", "value", "value_max", "unit", "alt", "approx", "duration", "negated", "qualifier"]
+# German inflection endings a term may carry in the text ("SGLT2-Inhibitoren", "Ketonkörpern").
+INFLECTION = r"(?:e|en|er|ern|es|n|s)?"
 
 
 class Graph:
@@ -131,6 +134,26 @@ def identity(statement):
 
 def verbatim(quote, segment):
     return any(quote in block for block in segment["blocks"])
+
+
+def mention_pattern(concept):
+    """Matches the name, an alias or the source phrase of a normalised concept as a whole word, optionally
+    inflected. Unconfirmed aliases are left out.
+
+    A term must end at a word boundary, so that a compound ("Glukosestoffwechsel") does not mention the
+    concept its first part names (Glukose); the compound has its own concept where the material needs one.
+    """
+    terms = [concept["name"], *concept.get("aliases", [])]
+    terms += [concept["normalized_from"]] if "normalized_from" in concept else []
+    terms = sorted(terms, key=len, reverse=True)
+    # Lists on slides break lines inside a term ("Ausgleich des\nFlüssigkeitsverlustes").
+    escaped = [r"\s+".join(re.escape(word) for word in t.split()) for t in terms]
+    return re.compile(r"(?<!\w)(?:" + "|".join(escaped) + ")" + INFLECTION + r"(?!\w)", re.IGNORECASE)
+
+
+def mentions(concepts, text):
+    """Names of the concepts the text mentions, in the order of the concept list."""
+    return [c["name"] for c in concepts if mention_pattern(c).search(text)]
 
 
 def check(mapping, segments):
@@ -244,6 +267,16 @@ def build(extracted, mapping):
             g.edge("CONDITION", s["id"], concept_id(c["concept"]), **values(c))
         for e in s["evidence"]:
             g.edge("EVIDENCE", s["id"], e["segment"], quote=e["quote"])
+
+    # Only content slides are indexed: quiz, frame and chapter start slides are not extracted (rule 11),
+    # and the quiz is kept back as a test set.
+    for section in sections:
+        for slide in section["slides"]:
+            if not slide["number"]:
+                continue
+            for segment_id in slide["segments"]:
+                for name in mentions(mapping["concepts"], "\n".join(segments[segment_id]["blocks"])):
+                    g.edge("MENTIONS", segment_id, concept_id(name))
     return g
 
 
@@ -265,7 +298,11 @@ def viewer_data(g, notes):
         outgoing[e["from"]].append(e)
     number = lambda segment_id: node[parent[segment_id]]["props"].get("number")
     evidence = collections.Counter(e["to"] for e in g.edges if e["type"] == "EVIDENCE")
-    mapped_slides = sorted({number(segment_id) for segment_id in evidence})
+    content_slides = sorted(n["props"]["number"] for n in g.nodes if kind(n) == "slide" and "number" in n["props"])
+    mentioned = collections.defaultdict(list)
+    for e in g.edges:
+        if e["type"] == "MENTIONS":
+            mentioned[e["from"]].append(node[e["to"]]["props"]["name"])
 
     nodes, edges, compact = [], [], []
     concept_views = collections.defaultdict(set)
@@ -297,7 +334,7 @@ def viewer_data(g, notes):
             compact.append({"from": ends["SUBJECT"], "to": ends["OBJECT"], "label": p["predicate"], "statement": n["id"]})
         elif kind(n) != "concept":
             slide = n["id"] if kind(n) == "slide" else parent[n["id"]] if kind(n) == "segment" else None
-            views = ["structure"] + ([node[slide]["props"]["number"]] if slide and node[slide]["props"].get("number") in mapped_slides else [])
+            views = ["structure"] + ([node[slide]["props"]["number"]] if slide and "number" in node[slide]["props"] else [])
             title = p.get("title") or ""
             if kind(n) == "section":
                 title = (f"{p['chapter']} " if "chapter" in p else "") + (title or "(no menu title)")
@@ -311,12 +348,19 @@ def viewer_data(g, notes):
             if kind(n) == "slide":
                 entry.update(short=short(title, 26), label=f"Slide {p['number']}" if len(views) > 1 else short(title, 26))
             if kind(n) == "segment":
-                info.append(["Statements", str(evidence[n["id"]]) if len(views) > 1 else "slide not mapped yet"])
+                if len(views) > 1:
+                    info += [["Statements", str(evidence[n["id"]])], ["Mentions", ", ".join(mentioned[n["id"]]) or "none"]]
+                else:
+                    info.append(["Statements", "not extracted (quiz, frame or chapter start slide)"])
                 entry.update(short=p["kind"].replace("popup", "pop-up"), label=title.replace(" pop-up ", "\npop-up "),
                              mapped=n["id"] in evidence)
             nodes.append(entry)
     edges += [{"from": e["from"], "to": e["to"], "label": "CONTAINS", "kind": "contains"}
               for e in g.edges if e["type"] == "CONTAINS"]
+    for e in g.edges:
+        if e["type"] == "MENTIONS":
+            edges.append({"from": e["from"], "to": e["to"], "label": "MENTIONS", "kind": "mentions"})
+            concept_views[e["to"]].add(number(e["from"]))
     for n in g.nodes:
         if kind(n) == "concept":
             p = n["props"]
@@ -328,7 +372,7 @@ def viewer_data(g, notes):
             info.append(["Slides", ", ".join(sorted(concept_views[n["id"]]))])
             nodes.append({"id": n["id"], "label": p["name"], "kind": "concept",
                           "views": ["content"] + sorted(concept_views[n["id"]]), "info": info})
-    return {"nodes": nodes, "edges": edges, "compact": compact, "slides": mapped_slides}
+    return {"nodes": nodes, "edges": edges, "compact": compact, "slides": content_slides}
 
 
 def viewer(g, notes):
