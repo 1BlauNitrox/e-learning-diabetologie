@@ -1,3 +1,4 @@
 data/raw/
 data/extracted/
 scripts/explore/output/
+.env
