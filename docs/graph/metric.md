@@ -25,7 +25,7 @@ A fact is the smallest citable claim a version stores (v1: `Fact`, v2: `Statemen
 
 ## Question set
 
-There is one question set per course, stored as a JSON file (no new dependency) in `prototype/metric/`, e.g. `prototype/metric/ketonkoerper.json`. It lies outside the folders of the graph versions because it does not depend on them. It holds the questions of Parts A and B with their reference answers. The questions are chosen from the content of the whole course, so the set is the same for every version. Which slides a version covers decides only which questions a comparison uses (see [Comparing two versions](#comparing-two-versions)).
+There is one question set per course, stored as a JSON file (no new dependency) in `prototype/metric/`. It lies outside the folders of the graph versions because it does not depend on them. The file holds `course` and the list `questions`. The set for *Ketonkörper* is [`prototype/metric/ketonkoerper.json`](../../prototype/metric/ketonkoerper.json). It holds the questions of Parts A and B with their reference answers. The questions are chosen from the content of the whole course, so the set is the same for every version. Which slides a version covers decides only which questions a comparison uses (see [Comparing two versions](#comparing-two-versions)).
 
 ### Uses and levels
 
@@ -66,7 +66,7 @@ Rules:
 | `slides` | Part B only: the slides where the term of the question occurs. Empty for type 1 |
 | `ambiguous` | `true` if the source allows more than one reading |
 | `expected.concepts` | Expected concepts: one name each, plus accepted variants |
-| `expected.values` | Expected values: `operator`, `value`, `value_max` (for `between` only), `unit` |
+| `expected.values` | Expected values: `operator`, `value`, `value_max` (for `between` only), `unit`. Values are strings in the notation of the source (`"0,6"`, `"++"`); `unit` is `null` for an ordinal result |
 | `expected.sources` | Slides that state the answer: the slide number as in the menu, else the Storyline ID of the slide |
 
 ```json
@@ -155,7 +155,7 @@ A negative question asks for something the material does not state. The expected
 | 4 | Refers to another module for it |
 | 5 | States that the answer is unknown. Rule 11 of [v2](v2.md#rules-for-extraction) does not extract such statements |
 
-- The query of a negative question has the same shape as the query of its `twin`. A query cannot pass by being narrower than a query for a comparable question that has an answer.
+- The query of a negative question has the same shape as the query of its `twin`, and the question takes `use` and `level` from it. A query cannot pass by being narrower than a query for a comparable question that has an answer.
 - A result is empty if the adapter returns no element in any of the three lists. If the term is found in the index but the question is about content, the result is still empty, because a content query does not use the index.
 - **Score:** the share of negative questions with an empty result.
 - **Threshold:** 100 %. A non-empty result is a claim the course does not make. With 5 to 10 negative questions, any lower threshold would let one or two through.
@@ -269,3 +269,6 @@ Two runs on the same graph give the same scores, because:
 ## Open questions
 
 - Whether duplicates are reported. Finding them needs a manual check of candidates.
+- Values given in two units ("200 mg/dl bzw. 11,1 mmol/l"): the set records the first unit only; whether the other unit also matches.
+- Operator for "um oder über": Q11 records `>=`.
+- Matching of ordinal values such as `"++"`, which are not numbers.
