@@ -25,7 +25,7 @@ A fact is the smallest citable claim a version stores (v1: `Fact`, v2: `Statemen
 
 ## Question set
 
-There is one question set per course. It holds the questions of Parts A and B with their reference answers.
+There is one question set per course, stored as a JSON file (no new dependency) in `prototype/metric/`, e.g. `prototype/metric/ketonkoerper.json`. It lies outside the folders of the graph versions because it does not depend on them. It holds the questions of Parts A and B with their reference answers. The questions are chosen from the content of the whole course, so the set is the same for every version. Which slides a version covers decides only which questions a comparison uses (see [Comparing two versions](#comparing-two-versions)).
 
 ### Uses and levels
 
@@ -34,7 +34,8 @@ There is one question set per course. It holds the questions of Parts A and B wi
 | Index | Where in the course is a topic covered? |
 | Question generation | Which facts can be asked, with which answer and which distractors? |
 | Question answering | Which facts answer a user's question, and where are they written? |
-| Coverage | Which topics does no quiz question test? See [Open questions](#open-questions) |
+
+Coverage (which topics does no quiz question test?) is not a use: it needs the quiz, which v1 holds in the graph and v2 does not, so a coverage question would depend on the model of one version.
 
 | Level | The question needs | Example |
 |---|---|---|
@@ -48,19 +49,21 @@ Rules:
 1. Every use has at least one question.
 2. Every level has at least one question.
 3. Every type of negative question has at least one question.
-4. A course has 20 to 30 questions. Fewer make the means meaningless; more cost two queries each per comparison.
+4. Every chapter with content has at least one question.
+5. A course has at least 20 questions, Part B included; fewer make the means meaningless. There is no upper limit: queries are written once per version, so more questions cost little. Questions are added where the common set of a comparison is thin or a content slide has no question.
 
 ### Entry
 
 | Field | Content |
 |---|---|
 | `id` | `Q` plus two digits for Part A, `N` plus two digits for Part B. Never reused |
-| `use` | `index`, `question_generation`, `question_answering` or `coverage` |
+| `use` | `index`, `question_generation` or `question_answering` |
 | `level` | One of the four levels |
 | `question` | The question in German |
 | `negative` | `true` for Part B |
-| `negative_type` | 1 to 4, Part B only |
+| `negative_type` | 1 to 5, Part B only |
 | `twin` | Part B only: the `id` of a Part A question whose query has the same shape |
+| `slides` | Part B only: the slides where the term of the question occurs. Empty for type 1 |
 | `ambiguous` | `true` if the source allows more than one reading |
 | `expected.concepts` | Expected concepts: one name each, plus accepted variants |
 | `expected.values` | Expected values: `operator`, `value`, `value_max` (for `between` only), `unit` |
@@ -84,16 +87,10 @@ Rules:
 
 ### Reference answers
 
-1. Reference answers come from the course text only. They never come from a graph version, because the reference would favour the version it was taken from. They never come from our own medical knowledge.
+1. Reference answers come from the course text only. They never come from a graph version, because the reference would favour the version it was taken from. They never come from our own medical knowledge. They never come from the quiz: its wording differs from the course text (e.g. "Normalwert: negativ"), which would penalise a graph that sticks to the source, and it is kept as the test set for evaluating question generation.
 2. Before the set is written, both team members write reference answers for the same three to five questions independently and compare them. Differences are resolved by sharpening these rules. After that, each member writes part of the set and the other reviews it.
 3. A reference answer names concepts, values and slides, not complete facts. A fact with subject, predicate and object is the model of a version, and the metric would depend on it.
 4. If the source allows more than one reading, the reference expects every reading, and the question is marked `ambiguous`. A graph should reproduce the source, not resolve it. Example: slide 4.1 assigns 0,6 mmol/l both to the normal finding and to a simple derailment.
-5. Quiz questions may serve as a source:
-   - a choice question gives its correct options as concepts;
-   - a matching question gives one question per pair;
-   - a sequence question gives one question per step.
-
-   The set also contains questions taken directly from the text, because the quiz is the test set for coverage.
 
 ### Matching
 
@@ -157,10 +154,12 @@ A negative question asks for something the material does not state. The expected
 | 2 | Contains the term, but not the relation asked for |
 | 3 | Contains the answer only in an image that is not extracted |
 | 4 | Refers to another module for it |
+| 5 | States that the answer is unknown. Rule 11 of [v2](v2.md#rules-for-extraction) does not extract such statements |
 
 - The query of a negative question has the same shape as the query of its `twin`. A query cannot pass by being narrower than a query for a comparable question that has an answer.
 - A result is empty if the adapter returns no element in any of the three lists. If the term is found in the index but the question is about content, the result is still empty, because a content query does not use the index.
 - **Score:** the share of negative questions with an empty result.
+- **Threshold:** 100 %. A non-empty result is a claim the course does not make. With 5 to 10 negative questions, any lower threshold would let one or two through.
 
 A graph without content passes every negative question. The score is therefore read only together with Part A.
 
@@ -178,7 +177,7 @@ Course text is not committed. Stages 2 and 3 run against the local extraction ou
 
 ### Sample
 
-- **Size:** 30 facts, or all facts if a version has fewer. If none of 30 facts is unsupported, the share of unsupported facts is below 10 % with 95 % confidence (rule of three).
+- **Size:** 30 facts, or all facts if a version has fewer. If none of 30 facts is unsupported, the share of unsupported facts is below 10 % with 95 % confidence [(rule of three)](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)).
 - **Draw:** for each fact, compute SHA-256 of `graph-metric:<fact id>`. Sort by this value and take the first 30. The draw needs no random generator and gives the same sample for the same graph. Whether a fact is drawn depends only on its own ID.
 
 ### Verdict
@@ -212,13 +211,20 @@ Latency is not measured while there is only one course. At this size it measures
 1. **Thresholds.** A version qualifies only if:
    - Stages 1 and 2 hold for 100 % of its facts;
    - Stage 3 finds no unsupported fact;
-   - Part B reaches the threshold in [Open questions](#open-questions).
+   - Part B reaches its threshold of 100 %.
 
    An unsupported medical claim cannot be offset by better coverage.
 2. **Ranking.** Qualified versions are ranked by their mean F1 on the common question set.
 3. **Per question.** For each question, the versions are compared by F1: better, worse or equal. With a set of this size, a small difference in the mean is not meaningful on its own.
 
-The **common question set** holds the questions whose `sources` lie entirely on slides that both versions cover. The **full question set** holds all questions. Both are reported; only the common set is used for the ranking.
+The **common question set** holds the questions answered on slides that every compared version covers:
+
+- A question answered on several slides keeps only its covered slides in `sources`. It stays in the set if at least one remains.
+- A negative question is treated the same way through its `slides`. Otherwise a negative question about an unmapped slide would pass trivially.
+- Structure questions and type 1 negative questions are always in the set, because every version has the full structure layer.
+- For v1 and v2, the covered slides are 3.3 and 4.1.
+
+The **full question set** holds all questions. A version is scored on it only once it covers the whole course; before that, the score would measure how far the mapping has got, not the model. v2 qualifies after [#29](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/29). Only the common set is used for the ranking.
 
 ### Scorecard
 
@@ -263,7 +269,4 @@ Two runs on the same graph give the same scores, because:
 
 ## Open questions
 
-- Coverage: answered by the graph together with the quiz as the test set, or removed from the uses?
-- Threshold for Part B.
 - Whether duplicates are reported. Finding them needs a manual check of candidates.
-- Location and format of the question set file. JSON needs no new dependency; YAML would need one.
