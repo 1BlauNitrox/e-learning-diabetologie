@@ -88,9 +88,8 @@ Rules:
 ### Reference answers
 
 1. Reference answers come from the course text only. They never come from a graph version, because the reference would favour the version it was taken from. They never come from our own medical knowledge. They never come from the quiz: its wording differs from the course text (e.g. "Normalwert: negativ"), which would penalise a graph that sticks to the source, and it is kept as the test set for evaluating question generation.
-2. Before the set is written, both team members write reference answers for the same three to five questions independently and compare them. Differences are resolved by sharpening these rules. After that, each member writes part of the set and the other reviews it.
-3. A reference answer names concepts, values and slides, not complete facts. A fact with subject, predicate and object is the model of a version, and the metric would depend on it.
-4. If the source allows more than one reading, the reference expects every reading, and the question is marked `ambiguous`. A graph should reproduce the source, not resolve it. Example: slide 4.1 assigns 0,6 mmol/l both to the normal finding and to a simple derailment.
+2. A reference answer names concepts, values and slides, not complete facts. A fact with subject, predicate and object is the model of a version, and the metric would depend on it.
+3. If the source allows more than one reading, the reference expects every reading, and the question is marked `ambiguous`. A graph should reproduce the source, not resolve it. Example: slide 4.1 assigns 0,6 mmol/l both to the normal finding and to a simple derailment.
 
 ### Matching
 
