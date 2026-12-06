@@ -426,7 +426,9 @@ def run(question_set, folder, extracted, covered=None):
             "nodes": dict(sorted(node_counts.items())), "edges": dict(sorted(edge_counts.items())),
             "without_function": without_function(all_nodes, facts, referenced, returned),
             "unmappable": adapter.unmappable(),
-            "mean_context_size": mean(r["context_size"] for r in results.values()),
+            # Over the Part A questions with a query: the zeros of the others would make results look smaller.
+            "mean_context_size": mean(r["context_size"] for r in results.values()
+                                      if r["answerable"] and not r["negative"]),
             "mean_hops": mean(r["mean_hops"] for r in results.values() if r.get("mean_hops") is not None),
         },
         "questions": [results[i] for i in ids],
@@ -477,7 +479,7 @@ def report(summary):
         f"{sum(rep['edges'].values())}; {sum(rep['without_function'].values())} |",
         f"| Reported | Unmappable passages | {rep['unmappable'] if rep['unmappable'] is not None else 'not available'} |",
         f"| Reported | Mean context size, mean hops | {rep['mean_context_size']:.1f}, {rep['mean_hops']:.1f} |",
-        "", f"Qualifies: {summary['qualifies']}", "",
+        "", "Qualifies: " + {True: "yes", False: "no", None: "pending (Stage 3 not complete)"}[summary["qualifies"]], "",
         "| ID | Use | Level | Recall | Precision | F1 | Context size | Hops |", "|---|---|---|---|---|---|---|---|",
     ]
     for r in summary["questions"]:
