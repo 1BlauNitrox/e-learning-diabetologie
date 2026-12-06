@@ -1,6 +1,6 @@
 # Graph metric
 
-**Status:** draft ([#22](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/22)). The metric is applied to graph [v1](v1.md) and [v2](v2.md) in [#25](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/25).
+**Status:** draft ([#22](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/22)). Graph [v2](v2.md) is scored in [#31](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/31), and v2 is compared with [v1](v1.md) in [#25](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/25). The results are in [comparison](comparison.md).
 
 The metric tells whether a graph version serves the uses of the graph, and whether one version serves them better than another. It applies to any version: the questions and reference answers do not depend on a graph model. Only the queries and one adapter are written per version.
 
@@ -103,6 +103,13 @@ A returned element matches an expected element after normalization:
 
 Spellings that normalization does not join are listed as variants, for example `ß-Hydroxybutyrat` and `β-Hydroxybutyrat`.
 
+Values:
+
+- Only `operator`, `value`, `value_max` (for `between`) and `unit` are compared.
+- A value given in two units ("200 mg/dl bzw. 11,1 mmol/l") is recorded and compared in its first unit. The second unit and an approximation ("um") are not compared.
+- "um oder über" is `>=`.
+- Ordinal values such as `"++"` or `"positiv"` are compared as text, after the normalization of `concepts`.
+
 ### Adapter
 
 Each version has one adapter that maps a query result to the three lists:
@@ -198,9 +205,9 @@ Reported, not scored. They describe size and cost and are compared only within t
 | Figure | Definition |
 |---|---|
 | Graph size | Nodes and edges, also per node type |
-| Nodes without function | Nodes that no fact references and no query of the question set returns |
+| Nodes without function | Nodes that are not a fact, that no fact references and that no query of the question set returns |
 | Unmappable passages | Passages the version logs as not expressible in its model. Not available if the version keeps no log |
-| Context size | Distinct nodes a query returns, per question |
+| Context size | Distinct nodes a query returns, per question. The mean is taken over the answerable Part A questions; the empty results of the others would lower it |
 | Hops | Edges on the shortest path from the start node of the query to each returned expected element, per question. Not comparable between models, because a model that stores facts as nodes needs more hops for the same relation |
 
 Latency is not measured while there is only one course. At this size it measures the database, not the graph.
@@ -266,9 +273,28 @@ Two runs on the same graph give the same scores, because:
 | New course | A new question set under the same rules |
 | Extraction by an LLM | Stability over two runs becomes relevant; it is not defined yet |
 
+## Running
+
+The script [`prototype/metric/run_metric.py`](../../prototype/metric/run_metric.py) runs the metric on one version loaded into Neo4j ([tooling](tooling.md#loading-a-graph)). The folder of a version, e.g. `prototype/metric/v2/`, holds:
+
+| File | Content |
+|---|---|
+| `queries.cypher` | One query per question, under the header `// <id> start: <node id>` or `// <id> not answerable: <reason>` |
+| `adapter.py` | The adapter: label of the fact nodes, two lookup queries, the mapping of a result to the three lists, the texts of the source units, the size of the log. The interface is in the docstring of the script |
+| `results.json` | Scores per part and per question, written by the script |
+| `verdicts.json` | The Stage 3 sample with the verdicts of both raters. Written on the first run with empty verdicts and never overwritten |
+
+The connection is read from a local `.env` (git-ignored) or from the environment: `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD`, optionally `NEO4J_DATABASE`. Queries are sent with the official Neo4j Python driver (`pip install neo4j`).
+
+```
+python prototype/metric/run_metric.py prototype/metric/ketonkoerper.json prototype/metric/v2 \
+    data/extracted/ketonkoerper.json prototype/metric/v2/results.json --covered 3.3,4.1
+python -m unittest discover -s prototype/metric
+python -m unittest discover -s prototype/metric/v2
+```
+
+The script prints the scorecard and the per-question table as Markdown. `--covered` adds the common set. The tests need no database.
+
 ## Open questions
 
 - Whether duplicates are reported. Finding them needs a manual check of candidates.
-- Values given in two units ("200 mg/dl bzw. 11,1 mmol/l"): the set records the first unit only; whether the other unit also matches.
-- Operator for "um oder über": Q11 records `>=`.
-- Matching of ordinal values such as `"++"`, which are not numbers.

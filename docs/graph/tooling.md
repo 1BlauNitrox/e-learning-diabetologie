@@ -1,6 +1,6 @@
 # Graph Tooling
 
-**Status:** used for [graph v1](v1.md); the overall tech stack follows in [#7](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/7).
+**Status:** used for [graph v1](v1.md) and [graph v2](v2.md) and for the [metric](metric.md); the overall tech stack follows in [#7](https://github.com/1BlauNitrox/e-learning-diabetologie/issues/7).
 
 ## Decisions
 
@@ -9,7 +9,8 @@
 | Graph database | **Neo4j** | The established property graph database: rank 1 of 44 graph DBMS in the [DB-Engines ranking](https://db-engines.com/en/ranking/graph+dbms) (November 2026), with more than twice the score of rank 2. Properties on edges carry the values and quotes that [graph v1](v1.md) needs. Most documentation and examples for future contributors |
 | Query language | **Cypher** | Neo4j's language; the ISO standard GQL (ISO/IEC 39075:2024) is based on it, and other databases (ArcadeDB, Apache AGE) accept it too |
 | Visualization | **Neo4j Query tool / Browser** | Built in; shows any query result as a graph |
-| Exchange format | **`graph.json`** from [graph v1](v1.md#prototype) | Independent of the database; the Cypher load script is generated from it, so the database can be rebuilt or replaced at any time |
+| Exchange format | **`graph.json`** of each graph version | Independent of the database; the Cypher load script is generated from it, so the database can be rebuilt or replaced at any time |
+| Database access from Python | **`neo4j`**, the official Neo4j Python driver (Apache 2.0) | The [metric](metric.md#running) runs its queries from a script, which the Query tool cannot do. Maintained by Neo4j and matched to its server versions; tested with 6.4.1. The only dependency outside the standard library; only the metric script imports it, and its tests run without it |
 | Viewer of the [graph v2](v2.md#prototype) prototype | **vis-network** 9.1.9, loaded from the unpkg CDN | Draws an interactive graph in a single HTML file that opens without a server or a database, so the prototype can be shown to anyone. Licensed under Apache 2.0 or MIT. The file needs a network connection to load the library; no data is sent |
 
 ## Cost, licence, local use
@@ -19,7 +20,7 @@
 | Neo4j Community Edition | Free | GPLv3 | Yes |
 | Neo4j Desktop | Free | Its instances run the Enterprise Edition under Neo4j's terms (`LICENSE.txt` in the instance folder) | Yes |
 
-The prototype uses only Community Edition features, so it runs on either. Tested with Neo4j 2026.10.1 in Neo4j Desktop 2.
+The prototypes use only Community Edition features, so they run on either. Tested with Neo4j 2026.10.1 (v1) and 2026.10.2 (v2) in Neo4j Desktop 2.
 
 ## Alternatives considered
 
@@ -63,3 +64,13 @@ In the prototype, everything marked LLM is written by hand in `prototype/graph/v
 | 5. Slide 4.1 across all layers | Graph view as in [graph v1](v1.md#prototype) |
 
 The generated script contains course text and is git-ignored.
+
+## Loading a graph
+
+Every version with a `graph.json` loads the same way. For v2:
+
+```
+python scripts/explore/neo4j_spike.py prototype/graph/v2/output/graph.json scripts/explore/output/graph-v2.cypher
+```
+
+Paste the script into an empty database and run it. The database then holds 344 nodes and 785 edges, as many per type as `graph.json` ([v2](v2.md#prototype)). Check with `MATCH (n) RETURN labels(n), count(*)` and `MATCH ()-[r]->() RETURN type(r), count(*)`: the graph view of Neo4j Browser draws at most 300 nodes by default, so a drawn result looks smaller than the graph.
