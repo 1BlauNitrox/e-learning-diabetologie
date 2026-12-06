@@ -1,0 +1,2458 @@
+{
+  "course": "Ketonkörper",
+  "version": "v2",
+  "part_a": {
+    "full": {
+      "questions": 44,
+      "answerable": 36,
+      "recall": 0.6373,
+      "precision": 0.5915,
+      "f1": 0.6014
+    },
+    "not_answerable": [
+      "Q17",
+      "Q18",
+      "Q23",
+      "Q27",
+      "Q34",
+      "Q36",
+      "Q37",
+      "Q42",
+      "N04"
+    ],
+    "ambiguous": {
+      "Q05": 0.8571
+    },
+    "common": {
+      "questions": 18,
+      "answerable": 17,
+      "recall": 0.8426,
+      "precision": 0.6639,
+      "f1": 0.7148,
+      "ids": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "N01",
+        "N02",
+        "N03",
+        "N08",
+        "N11"
+      ]
+    }
+  },
+  "part_b": {
+    "questions": 11,
+    "empty": 11,
+    "share": 1.0,
+    "non_empty": [],
+    "passes": true
+  },
+  "part_c": {
+    "facts": 116,
+    "stage1_pass": 116,
+    "stage2_pass": 116,
+    "stage1_fail": [],
+    "stage2_fail": [],
+    "sample": [
+      "S027",
+      "S025",
+      "S056",
+      "S039",
+      "S091",
+      "S064",
+      "S082",
+      "S116",
+      "S018",
+      "S020",
+      "S090",
+      "S011",
+      "S113",
+      "S068",
+      "S073",
+      "S007",
+      "S101",
+      "S023",
+      "S016",
+      "S032",
+      "S098",
+      "S061",
+      "S026",
+      "S076",
+      "S104",
+      "S092",
+      "S042",
+      "S043",
+      "S074",
+      "S003"
+    ],
+    "stage3": {
+      "complete": false,
+      "judged": 0,
+      "agreement": 0.0,
+      "supported": 0,
+      "partially_supported": 0,
+      "not_supported": 0
+    }
+  },
+  "qualifies": null,
+  "reported": {
+    "nodes": {
+      "Concept:Content": 101,
+      "Content:Statement": 116,
+      "Course:Structure": 1,
+      "Domain:Structure": 1,
+      "Section:Structure": 10,
+      "Segment:Structure": 72,
+      "Slide:Structure": 43
+    },
+    "edges": {
+      "CONDITION": 62,
+      "CONTAINS": 126,
+      "EVIDENCE": 133,
+      "MENTIONS": 232,
+      "OBJECT": 116,
+      "SUBJECT": 116
+    },
+    "without_function": {
+      "Course:Structure": 1,
+      "Domain:Structure": 1,
+      "Section:Structure": 10,
+      "Segment:Structure": 36,
+      "Slide:Structure": 39
+    },
+    "unmappable": 46,
+    "mean_context_size": 4.1389,
+    "mean_hops": 1.5833
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "use": "index",
+      "level": "structure",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "6dULWBnDQEL"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "sources": {
+          "E": 3,
+          "R": 4,
+          "T_expected": 3,
+          "T_returned": 3,
+          "recall": 1.0,
+          "precision": 0.75
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "hops": [
+        1,
+        1,
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q02",
+      "use": "index",
+      "level": "cross_layer",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": [
+          "1.1",
+          "1.2",
+          "3.1",
+          "3.2",
+          "3.3",
+          "4.1",
+          "5.4",
+          "6.2",
+          "6.3",
+          "6.4"
+        ]
+      },
+      "context_size": 12,
+      "empty": false,
+      "lists": {
+        "sources": {
+          "E": 10,
+          "R": 10,
+          "T_expected": 10,
+          "T_returned": 10,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q03",
+      "use": "index",
+      "level": "cross_layer",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": [
+          "3.3"
+        ]
+      },
+      "context_size": 1,
+      "empty": false,
+      "lists": {
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q04",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "schwere Entgleisung"
+        ],
+        "values": [],
+        "sources": [
+          "4.1"
+        ]
+      },
+      "context_size": 2,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        2,
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q05",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": true,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Normalbefund",
+          "einfache Entgleisung"
+        ],
+        "values": [],
+        "sources": [
+          "4.1"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 0.5,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571,
+      "hops": [
+        2,
+        2,
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q06",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [
+          {
+            "operator": ">",
+            "unit": "mmol/l",
+            "value": 3
+          }
+        ],
+        "sources": [
+          "4.1"
+        ]
+      },
+      "context_size": 1,
+      "empty": false,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        2
+      ],
+      "mean_hops": 1.5
+    },
+    {
+      "id": "Q07",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [
+          {
+            "operator": "=",
+            "value": "++"
+          }
+        ],
+        "sources": [
+          "4.1"
+        ]
+      },
+      "context_size": 1,
+      "empty": false,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q08",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Krankenhausbehandlung"
+        ],
+        "values": [],
+        "sources": [
+          "4.1"
+        ]
+      },
+      "context_size": 2,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        2,
+        3
+      ],
+      "mean_hops": 2.5
+    },
+    {
+      "id": "Q09",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Fremdsubstanzen",
+          "Medikamente",
+          "SGLT2-Inhibitor",
+          "angesäuerter Urin",
+          "signifikante Bakteriurie"
+        ],
+        "values": [],
+        "sources": [
+          "3.1",
+          "3.2",
+          "4.1"
+        ]
+      },
+      "context_size": 9,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 5,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.2
+        },
+        "sources": {
+          "E": 3,
+          "R": 3,
+          "T_expected": 3,
+          "T_returned": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "hops": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.4
+    },
+    {
+      "id": "Q10",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Blutzucker",
+          "Korrektur mit Insulin",
+          "Krankheitsgefühl"
+        ],
+        "values": [
+          {
+            "operator": ">",
+            "unit": "mg/dl",
+            "value": 180
+          },
+          {
+            "operator": ">",
+            "unit": "mg/dl",
+            "value": 250
+          }
+        ],
+        "sources": [
+          "3.3"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 3,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 0.6667
+        },
+        "values": {
+          "E": 3,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.8333,
+      "precision": 0.8333,
+      "f1": 0.8333,
+      "hops": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "mean_hops": 1.6
+    },
+    {
+      "id": "Q11",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [
+          {
+            "operator": ">=",
+            "unit": "mg/dl",
+            "value": 200
+          }
+        ],
+        "sources": [
+          "3.3"
+        ]
+      },
+      "context_size": 1,
+      "empty": false,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q12",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Erhöhung der Kohlenhydratmenge",
+          "Spätmahlzeit"
+        ],
+        "values": [],
+        "sources": [
+          "3.3",
+          "5.2"
+        ]
+      },
+      "context_size": 5,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.5,
+      "precision": 0.5,
+      "f1": 0.5,
+      "hops": [
+        2,
+        2,
+        4
+      ],
+      "mean_hops": 2.6667
+    },
+    {
+      "id": "Q13",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Urin"
+        ],
+        "values": [],
+        "sources": [
+          "3.1",
+          "4.1"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 3,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571,
+      "hops": [
+        1,
+        1,
+        2
+      ],
+      "mean_hops": 1.3333
+    },
+    {
+      "id": "Q14",
+      "use": "question_generation",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Acetessigsäure",
+          "Acetoacetat",
+          "Aceton",
+          "Ketonkörper",
+          "ß-Hydroxybutyrat"
+        ],
+        "values": [],
+        "sources": [
+          "1.2",
+          "2.2",
+          "3.1"
+        ]
+      },
+      "context_size": 8,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 5,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 0.4
+        },
+        "sources": {
+          "E": 2,
+          "R": 3,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 0.5,
+          "precision": 0.3333
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.375,
+      "f1": 0.5,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q15",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Ausgleich des Flüssigkeitsverlustes",
+          "Ausgleich des Insulinmangels",
+          "Ausgleich des Kaliumverlustes",
+          "Behandlung der Grunderkrankung"
+        ],
+        "values": [],
+        "sources": [
+          "5.3"
+        ]
+      },
+      "context_size": 5,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 4,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 0.5
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.6,
+      "f1": 0.6667,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q16",
+      "use": "question_generation",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Acetyl-CoA",
+          "Oxalacetat",
+          "Störung des Glukosestoffwechsels"
+        ],
+        "values": [],
+        "sources": [
+          "1.2",
+          "2.2"
+        ]
+      },
+      "context_size": 5,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 3,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 0.6667
+        },
+        "sources": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.6,
+      "f1": 0.6667,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q17",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 stores value constraints only on SUBJECT and CONDITION edges; the amount of Glukose (bis zu 70 g pro Tag) is only in the text of S083 (docs/graph/v2.md#limits-and-open-points)",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q18",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 has no predicate for the share of a substance in a group; logged as no_predicate on slide 3.1",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q19",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Captopril",
+          "verfärbter Urin"
+        ],
+        "values": [],
+        "sources": [
+          "3.2"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q20",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Natriurese",
+          "Rückresorption von Ketonkörpern"
+        ],
+        "values": [],
+        "sources": [
+          "3.2"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 0.5,
+          "precision": 0.5
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.6667,
+      "precision": 0.6667,
+      "f1": 0.6667,
+      "hops": [
+        1,
+        2
+      ],
+      "mean_hops": 1.5
+    },
+    {
+      "id": "Q21",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Blutgasanalyse",
+          "weitere Untersuchungen"
+        ],
+        "values": [],
+        "sources": [
+          "5.1"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.6667,
+      "f1": 0.8,
+      "hops": [
+        2,
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q22",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Metformin",
+          "Verschlechterung der Nierenfunktion"
+        ],
+        "values": [],
+        "sources": [
+          "5.1"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q23",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 has no predicate for the purpose of a measure prepared in advance; logged as no_predicate on slide 6.5",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q24",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Gestationsdiabetes",
+          "vorbestehender Diabetes"
+        ],
+        "values": [],
+        "sources": [
+          "3.3",
+          "5.2"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.5
+    },
+    {
+      "id": "Q25",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Hungerketose",
+          "Kohlenhydratmangel"
+        ],
+        "values": [],
+        "sources": [
+          "3.3",
+          "5.2"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      "recall": 0.5,
+      "precision": 0.25,
+      "f1": 0.3333,
+      "hops": [
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q26",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Blutzucker"
+        ],
+        "values": [],
+        "sources": [
+          "3.3"
+        ]
+      },
+      "context_size": 2,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.5,
+      "precision": 0.5,
+      "f1": 0.5,
+      "hops": [
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q27",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "the evaluation by colour comparison is a property of the measurement without a second concept; logged as not_a_relation on slide 4.1",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q28",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Blutzucker",
+          "Geruch der Ausatemluft"
+        ],
+        "values": [],
+        "sources": [
+          "4.1",
+          "5.4"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        },
+        "sources": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      "recall": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "hops": [
+        1,
+        2
+      ],
+      "mean_hops": 1.5
+    },
+    {
+      "id": "Q29",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Abbau von Fettsäuren",
+          "Aminosäurestoffwechsel",
+          "Fettsäuren",
+          "Glykolyse",
+          "Pyruvat"
+        ],
+        "values": [],
+        "sources": [
+          "2.1",
+          "2.2"
+        ]
+      },
+      "context_size": 8,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 5,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 0.4
+        },
+        "sources": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.4286,
+      "f1": 0.5455,
+      "hops": [
+        2,
+        2,
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q30",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Gehirn",
+          "Muskulatur"
+        ],
+        "values": [],
+        "sources": [
+          "2.3"
+        ]
+      },
+      "context_size": 3,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q31",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [
+          {
+            "operator": ">",
+            "unit": "mg/dl",
+            "value": 200
+          }
+        ],
+        "sources": [
+          "5.4"
+        ]
+      },
+      "context_size": 1,
+      "empty": false,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        2
+      ],
+      "mean_hops": 1.5
+    },
+    {
+      "id": "Q32",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Ausgleich des Flüssigkeitsverlustes",
+          "Ausgleich des Kaliumverlustes",
+          "Azidoseausgleich"
+        ],
+        "values": [],
+        "sources": [
+          "5.4"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 3,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 0.6667
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.75,
+      "f1": 0.75,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q33",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Insulinmangel"
+        ],
+        "values": [],
+        "sources": [
+          "5.3"
+        ]
+      },
+      "context_size": 2,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 5,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 0.2,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 1,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.1429,
+      "precision": 0.5,
+      "f1": 0.2222,
+      "hops": [
+        2
+      ],
+      "mean_hops": 2.0
+    },
+    {
+      "id": "Q34",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "the first steps (schwere Erkrankung raises the Insulinbedarf, which equals a relative Insulinmangel) are logged on slide 1.2 as signature (Insulinbedarf is no allowed type) and no_predicate ('entspricht')",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 4,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q35",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Auslassen von Insulininjektionen",
+          "Defekt eines Pens",
+          "Degeneration von Insulin"
+        ],
+        "values": [],
+        "sources": [
+          "1.2"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 3,
+          "T_expected": 3,
+          "T_returned": 3,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 0.5,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.8,
+      "precision": 1.0,
+      "f1": 0.8889,
+      "hops": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "mean_hops": 1.75
+    },
+    {
+      "id": "Q36",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 stores value constraints only on SUBJECT and CONDITION edges; the range 300-500 mg/dl of the Blutzucker raised by Insulinmangel is not stored (docs/graph/v2.md#limits-and-open-points)",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "values": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q37",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 has no predicate for the preference of one test over another; logged as no_predicate on slide 3.1",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q38",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Messgerät",
+          "Normalbefund",
+          "Normalbereich",
+          "einfache Entgleisung",
+          "medizinischer Notfall",
+          "schwere Entgleisung"
+        ],
+        "values": [
+          {
+            "operator": "<",
+            "unit": "mmol/l",
+            "value": 0.6
+          },
+          {
+            "operator": "<=",
+            "unit": "mmol/l",
+            "value": 0.6
+          },
+          {
+            "operator": ">",
+            "unit": "mmol/l",
+            "value": 1.5
+          },
+          {
+            "operator": ">",
+            "unit": "mmol/l",
+            "value": 3
+          },
+          {
+            "operator": "between",
+            "unit": "mmol/l",
+            "value": 0.6,
+            "value_max": 1.5
+          }
+        ],
+        "sources": [
+          "3.1",
+          "3.2",
+          "4.1"
+        ]
+      },
+      "context_size": 10,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 4,
+          "R": 6,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "values": {
+          "E": 1,
+          "R": 5,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.2
+        },
+        "sources": {
+          "E": 1,
+          "R": 3,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.3333
+        }
+      },
+      "recall": 0.3333,
+      "precision": 0.1429,
+      "f1": 0.2,
+      "hops": [
+        1,
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q39",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Normalbefund",
+          "Teststreifen",
+          "einfache Entgleisung",
+          "mittlere Entgleisung",
+          "schwere Entgleisung"
+        ],
+        "values": [
+          {
+            "operator": "=",
+            "value": "++"
+          },
+          {
+            "operator": "=",
+            "value": "+++"
+          },
+          {
+            "operator": "=",
+            "value": "negativ"
+          },
+          {
+            "operator": "between",
+            "value": "negativ",
+            "value_max": "+"
+          }
+        ],
+        "sources": [
+          "2.3",
+          "3.1",
+          "3.2",
+          "4.1"
+        ]
+      },
+      "context_size": 10,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 5,
+          "R": 5,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 4,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.25
+        }
+      },
+      "recall": 0.1667,
+      "precision": 0.1111,
+      "f1": 0.1333,
+      "hops": [
+        1
+      ],
+      "mean_hops": 1.0
+    },
+    {
+      "id": "Q40",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "SGLT2-Inhibitor",
+          "angesäuerter Urin",
+          "signifikante Bakteriurie"
+        ],
+        "values": [],
+        "sources": [
+          "3.2"
+        ]
+      },
+      "context_size": 4,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 3,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.6667,
+          "precision": 0.6667
+        },
+        "sources": {
+          "E": 1,
+          "R": 1,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 0.75,
+      "precision": 0.75,
+      "f1": 0.75,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q41",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Acetoacetat",
+          "Aceton",
+          "ß-Hydroxybutyrat"
+        ],
+        "values": [],
+        "sources": [
+          "2.3",
+          "3.1"
+        ]
+      },
+      "context_size": 5,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 4,
+          "R": 3,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 0.5,
+          "precision": 0.6667
+        },
+        "sources": {
+          "E": 1,
+          "R": 2,
+          "T_expected": 1,
+          "T_returned": 1,
+          "recall": 1.0,
+          "precision": 0.5
+        }
+      },
+      "recall": 0.6,
+      "precision": 0.6,
+      "f1": 0.6,
+      "hops": [
+        1,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "Q42",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 has no predicate for the relation between the courses of two values over time; logged as no_predicate on slide 2.3",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q43",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true,
+      "lists": {
+        "concepts": {
+          "E": 3,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "sources": {
+          "E": 1,
+          "R": 0,
+          "T_expected": 0,
+          "T_returned": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "hops": [],
+      "mean_hops": null
+    },
+    {
+      "id": "Q44",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": false,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [
+          "Acetoacetat",
+          "Aceton",
+          "Ausatemluft",
+          "Urin"
+        ],
+        "values": [],
+        "sources": [
+          "2.3",
+          "3.1"
+        ]
+      },
+      "context_size": 6,
+      "empty": false,
+      "lists": {
+        "concepts": {
+          "E": 4,
+          "R": 4,
+          "T_expected": 4,
+          "T_returned": 4,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "sources": {
+          "E": 2,
+          "R": 2,
+          "T_expected": 2,
+          "T_returned": 2,
+          "recall": 1.0,
+          "precision": 1.0
+        }
+      },
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "hops": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mean_hops": 1.6667
+    },
+    {
+      "id": "N01",
+      "use": "question_generation",
+      "level": "content_multi_step",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N02",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N03",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N04",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": false,
+      "reason": "v2 has no predicate for the composition of a substance, as for its twin Q18; the derivation from Essigsäure is logged as no_predicate on slide 2.1",
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N05",
+      "use": "question_generation",
+      "level": "content_multi_step",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N06",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N07",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N08",
+      "use": "question_answering",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N09",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N10",
+      "use": "question_answering",
+      "level": "content_multi_step",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    },
+    {
+      "id": "N11",
+      "use": "question_generation",
+      "level": "content_direct",
+      "negative": true,
+      "ambiguous": false,
+      "answerable": true,
+      "reason": null,
+      "returned": {
+        "concepts": [],
+        "values": [],
+        "sources": []
+      },
+      "context_size": 0,
+      "empty": true
+    }
+  ],
+  "part_b_common": {
+    "questions": 5,
+    "empty": 5,
+    "share": 1.0,
+    "non_empty": [],
+    "passes": true
+  }
+}

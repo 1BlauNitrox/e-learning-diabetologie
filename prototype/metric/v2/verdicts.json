@@ -1,0 +1,377 @@
+{
+  "_comment": "Stage 3 of Part C (docs/graph/metric.md): both raters judge every fact independently with one of supported, partially_supported, not_supported; the agreed verdict is recorded after discussion.",
+  "verdicts": [
+    {
+      "fact": "S027",
+      "evidence": [
+        {
+          "slide": "2.3",
+          "quote": "der Spiegel von Oxalacetat angehoben werden muss, indem die gestörte Funktion des Glukosestoffwechsels wieder hergestellt wird"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S025",
+      "evidence": [
+        {
+          "slide": "2.3",
+          "quote": "Ausscheidung der Ketonkörper\nAcetoacetat Aceton (Geruch)\nUrin Ausatemluft"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S056",
+      "evidence": [
+        {
+          "slide": "5.2",
+          "quote": "Sie kommt durch das in Schwangerschaft als “accelerated starvation” (=”beschleunigtes Fasten”) bezeichnete Phänomen zustande"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S039",
+      "evidence": [
+        {
+          "slide": "4.1",
+          "quote": "ß-Hydroxybutyrat (Messung im Serum)"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S091",
+      "evidence": [
+        {
+          "slide": "1.2",
+          "quote": "Hungerzustand kann in der Schwanger-schaft bereits über Nacht entstehen"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S064",
+      "evidence": [
+        {
+          "slide": "5.3",
+          "quote": "Kalium-Verlustes,\nder durch die Azidose und die osmotische Diurese entsteht"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S082",
+      "evidence": [
+        {
+          "slide": "1.2",
+          "quote": "einen Insulinmangel, der den Glukosestoffwechsel behindert und die Lipolyse befördert"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S116",
+      "evidence": [
+        {
+          "slide": "3.2",
+          "quote": "Unspez. Störung des Nachweises\nPenicillamin\nMetamizol\nPrednisolon\nLevodopa\nPhenazopyridin\nValproinsäure\nEinnahme von Vitamin C"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S018",
+      "evidence": [
+        {
+          "slide": "2.2",
+          "quote": "Ketonkörper\nAcetoacetat ß-Hydroxybutyrat Aceton (Geruch)"
+        },
+        {
+          "slide": "3.1",
+          "quote": "Zu den Ketonkörpern gehören\tFür weiterführende Infos bitte auf die Info-Buttons klicken\nAcetoacetat (Anteil etwa 20%)"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S020",
+      "evidence": [
+        {
+          "slide": "2.2",
+          "quote": "Ketonkörper\nAcetoacetat ß-Hydroxybutyrat Aceton (Geruch)"
+        },
+        {
+          "slide": "3.1",
+          "quote": "Zu den Ketonkörpern gehören\tFür weiterführende Infos bitte auf die Info-Buttons klicken\nAcetoacetat (Anteil etwa 20%)\nkann spontan zu Aceton (2%) zerfallen"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S090",
+      "evidence": [
+        {
+          "slide": "1.2",
+          "quote": "führt zu einer Störung des intrazellulären Glukosestoffwechsels"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S011",
+      "evidence": [
+        {
+          "slide": "2.2",
+          "quote": "Unter Bedingungen des “Glukosemangels” werden zur Energiegewinnung vermehrt Fettsäuren aus dem subcutanen Fettgewebe freigesetzt (”Lipolyse”)"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S113",
+      "evidence": [
+        {
+          "slide": "3.2",
+          "quote": "Unspez. Störung des Nachweises\nPenicillamin\nMetamizol\nPrednisolon\nLevodopa"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S068",
+      "evidence": [
+        {
+          "slide": "5.3",
+          "quote": "Ergänzend muss ggf. eine Grunderkrankung, behandelt werden"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S073",
+      "evidence": [
+        {
+          "slide": "5.4",
+          "quote": "Maßnahmen bei entspr. Verdacht:\nKetonkörper messen"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S007",
+      "evidence": [
+        {
+          "slide": "2.2",
+          "quote": "Unter “Normalbedingungen” werden die Fettsäuren (z.B. nach Mobilisierung aus dem subcutanen Fettgewebe) bis zum Acetyl-CoA abgebaut"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S101",
+      "evidence": [
+        {
+          "slide": "3.2",
+          "quote": "da Ketonkörper unter der induzierten Natriurese zum elektrischen Ausgleich verstärkt rückresorbiert werden"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S023",
+      "evidence": [
+        {
+          "slide": "2.3",
+          "quote": "Ketonkörper können im Gehirn und in der Muskulatur als Energielieferanten genutzt werden."
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S016",
+      "evidence": [
+        {
+          "slide": "2.2",
+          "quote": "Das Acetyl-CoA muss deshalb weiter zu Acetessigsäure abgebaut werden"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S032",
+      "evidence": [
+        {
+          "slide": "3.3",
+          "quote": "der Blutzucker höher als 180 mg/dl bzw. 10 mmol/l liegt und der Betreffende sich krank fühlt,\nsollen Ketonkörper gemessen werden."
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S098",
+      "evidence": [
+        {
+          "slide": "3.2",
+          "quote": "Verfälschung durch Medikamente / Fremdsubstanzen möglich"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S061",
+      "evidence": [
+        {
+          "slide": "5.3",
+          "quote": "Kalium-Verlustes,"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S026",
+      "evidence": [
+        {
+          "slide": "2.3",
+          "quote": "Ausscheidung der Ketonkörper\nAcetoacetat Aceton (Geruch)\nUrin Ausatemluft"
+        },
+        {
+          "slide": "3.1",
+          "quote": "kann spontan zu Aceton (2%) zerfallen (=> Ausatmung)"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S076",
+      "evidence": [
+        {
+          "slide": "5.4",
+          "quote": "Ausgleich\ndes Flüssigkeitsverlustes"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S104",
+      "evidence": [
+        {
+          "slide": "3.2",
+          "quote": "Messgeräte z.B. von Abbott, Menarini"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S092",
+      "evidence": [
+        {
+          "slide": "1.2",
+          "quote": "Hungerzustand kann in der Schwanger-schaft bereits über Nacht entstehen => Deckung des Energiebedarfs aus Lipiden"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S042",
+      "evidence": [
+        {
+          "slide": "4.1",
+          "quote": "0,6 bis 1,5 mmol/l \teinfache Entgleisung"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S043",
+      "evidence": [
+        {
+          "slide": "4.1",
+          "quote": "Über 1,5 mmol/l \tschwere Entgleisung"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S074",
+      "evidence": [
+        {
+          "slide": "5.4",
+          "quote": "Je nach Ergebnis BGA und weitere Untersuchungen wie angegeben"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    },
+    {
+      "fact": "S003",
+      "evidence": [
+        {
+          "slide": "2.1",
+          "quote": "aus dem Abbau von Fettsäuren"
+        }
+      ],
+      "rater_1": null,
+      "rater_2": null,
+      "agreed": null
+    }
+  ]
+}
