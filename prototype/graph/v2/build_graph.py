@@ -1,7 +1,7 @@
 """Build the prototype of graph v2 for one module (docs/graph/v2.md).
 
 The structure layer is derived from the extraction output. The content layer and its evidence come
-from the hand-made prototype/graph/v2/statements.json and are checked against the model: closed lists
+from the hand-made prototype/graph/v2/statements.json and are checked against model.json: closed lists
 of concept types, predicates with their signatures, modalities and operators, and every quote verbatim
 in its segment. Nothing is written if the check finds a problem. MENTIONS, the index between the layers,
 is computed by matching concept names and aliases in the segments of content slides.
@@ -27,36 +27,14 @@ DOMAIN = "Diabetologie"
 # of a chapter is its start slide, which carries no number.
 CHAPTER_SCENES = range(2, 8)
 
-TYPES = ["Substance", "Process", "Condition", "Drug", "Test", "Anatomy", "Finding", "Intervention"]
-# predicate -> (category, allowed subject types, allowed object types)
-PREDICATES = {
-    "IS_A": ("taxonomy", None, None),  # same type on both sides
-    "PART_OF": ("taxonomy", ["Process", "Anatomy"], ["Process", "Anatomy"]),
-    "CONVERTED_TO": ("metabolism", ["Substance"], ["Substance"]),
-    "PRODUCES": ("metabolism", ["Process"], ["Substance"]),
-    "CONSUMES": ("metabolism", ["Process"], ["Substance"]),
-    "REQUIRES": ("metabolism", ["Process"], ["Substance"]),
-    "LOCATED_IN": ("location", ["Process", "Substance"], ["Anatomy"]),
-    "USED_IN": ("location", ["Substance"], ["Anatomy"]),
-    "EXCRETED_VIA": ("location", ["Substance"], ["Anatomy"]),
-    "MEASURES": ("diagnostics", ["Test"], ["Substance"]),
-    "MEASURED_IN": ("diagnostics", ["Substance", "Test"], ["Anatomy"]),
-    "INDICATES": ("diagnostics", ["Substance", "Test", "Finding"], ["Finding", "Condition"]),
-    "INTERFERES_WITH": ("diagnostics", ["Drug", "Substance", "Condition"], ["Test"]),
-    "CAUSES": ("causation", ["Condition", "Process", "Drug", "Substance"], ["Condition", "Process", "Finding"]),
-    "INCREASES": ("causation", ["Condition", "Process", "Drug", "Substance", "Intervention"], ["Substance", "Test", "Process"]),
-    "DECREASES": ("causation", ["Condition", "Process", "Drug", "Substance", "Intervention"], ["Substance", "Test", "Process"]),
-    "INDICATION_FOR": ("recommendation", ["Condition", "Finding"], ["Test", "Intervention", "Drug"]),
-}
-MODALITIES = ["muss", "soll", "sollte", "kann"]
-OPERATORS = ["<", "<=", ">", ">=", "=", "between"]
-ROLES = ["subject", "object", "condition"]
-NOT_MAPPED = ["no_predicate", "signature", "not_a_relation", "not_extracted"]
-
-CONCEPT_KEYS = {"name", "type", "aliases", "unconfirmed_aliases", "normalized_from"}
-STATEMENT_KEYS = {"id", "predicate", "subject", "object", "conditions", "modality", "hedged", "timing",
-                  "from_context", "text", "note", "evidence"}
-CONSTRAINT_KEYS = ["operator", "value", "value_max", "unit", "alt", "approx", "duration", "negated", "qualifier"]
+# The closed lists of the model. The LLM extraction is to read the same file (#36).
+MODEL = json.loads((HERE / "model.json").read_text(encoding="utf-8"))
+TYPES = MODEL["concept_types"]
+PREDICATES = MODEL["predicates"]
+CONCEPT_KEYS = set(MODEL["llm_output"]["concepts"])
+STATEMENT_KEYS = set(MODEL["llm_output"]["statements"])
+CONSTRAINT_KEYS = list(MODEL["value_constraint"])
+ROLES = [name.lower() for name, edge in MODEL["edges"].items() if edge["category"] == "role"]
 # German inflection endings a term may carry in the text ("SGLT2-Inhibitoren", "Ketonkörpern").
 INFLECTION = r"(?:e|en|er|ern|es|n|s)?"
 
@@ -188,18 +166,18 @@ def check(mapping, segments):
         for r in roles:
             if set(r) - {"concept", *CONSTRAINT_KEYS}:
                 problems.append(f"{sid}: unknown role property {sorted(set(r) - {'concept', *CONSTRAINT_KEYS})}")
-            if "operator" in r and (r["operator"] not in OPERATORS or "value" not in r):
+            if "operator" in r and (r["operator"] not in MODEL["operators"] or "value" not in r):
                 problems.append(f"{sid}: operator {r['operator']} is unknown or has no value")
             if ("operator" not in r and "value" in r) or (r.get("operator") == "between") != ("value_max" in r):
                 problems.append(f"{sid}: value and operator of {r['concept']} do not fit")
         if s["predicate"] not in PREDICATES:
             problems.append(f"{sid}: unknown predicate {s['predicate']}")
         elif not unknown:
-            _, subjects, objects = PREDICATES[s["predicate"]]
+            signature = PREDICATES[s["predicate"]]
             st, ot = concepts[s["subject"]["concept"]]["type"], concepts[s["object"]]["type"]
-            if not (st == ot if subjects is None else st in subjects and ot in objects):
+            if not (st == ot if signature["subject"] == "any" else st in signature["subject"] and ot in signature["object"]):
                 problems.append(f"{sid}: {s['predicate']} does not allow {st} -> {ot}")
-        if "modality" in s and s["modality"] not in MODALITIES:
+        if "modality" in s and s["modality"] not in MODEL["modalities"]:
             problems.append(f"{sid}: unknown modality {s['modality']}")
         if s.get("hedged", True) is not True:
             problems.append(f"{sid}: hedged is either true or absent")
@@ -218,7 +196,7 @@ def check(mapping, segments):
 
     problems += [f"concept without statement: {name}" for name in concepts if name not in used]
     for entry in mapping["not_mapped"]:
-        if entry["category"] not in NOT_MAPPED:
+        if entry["category"] not in MODEL["log_categories"]:
             problems.append(f"not_mapped: unknown category {entry['category']}")
         if entry["segment"] not in segments or not verbatim(entry["quote"], segments[entry["segment"]]):
             problems.append(f"not_mapped: quote is not verbatim: {entry['quote']!r}")
@@ -257,7 +235,7 @@ def build(extracted, mapping):
                normalized_from=c.get("normalized_from"))
     values = lambda role: {k: role[k] for k in CONSTRAINT_KEYS if k in role}
     for s in mapping["statements"]:
-        g.node(s["id"], ["Content", "Statement"], predicate=s["predicate"], category=PREDICATES[s["predicate"]][0],
+        g.node(s["id"], ["Content", "Statement"], predicate=s["predicate"], category=PREDICATES[s["predicate"]]["category"],
                label=f"{s['subject']['concept']} {s['predicate']} {s['object']}", text=s["text"],
                modality=s.get("modality"), hedged=s.get("hedged"), timing=s.get("timing"),
                from_context=s.get("from_context"))
