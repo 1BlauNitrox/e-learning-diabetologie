@@ -1,0 +1,107 @@
+{
+  "name": "Model of Knowledge Graph Diabetology",
+  "version": "2.0",
+  "description": "Model of the knowledge graph. Closed: anything not listed here is invalid. The LLM returns only the objects under llm_output; code derives all nodes and edges from them. Rules for extraction: docs/graph/v2.md.",
+
+  "concept_types": {
+    "Substance": {"meaning": "Substance, metabolite", "examples": ["Acetoacetat", "Acetyl-CoA", "Laktat"]},
+    "Process": {"meaning": "Metabolic process, mechanism", "examples": ["Lipolyse", "Citratzyklus", "osmotische Diurese"]},
+    "Condition": {"meaning": "Disease, state, situation", "examples": ["Diabetische Ketoazidose", "Schwangerschaft", "Insulinmangel"]},
+    "Drug": {"meaning": "Drug or drug class", "examples": ["SGLT2-Inhibitor", "Metformin"]},
+    "Test": {"meaning": "Test procedure or measured quantity", "examples": ["Ketonkörpermessung", "Blutgasanalyse", "Blutzucker"]},
+    "Anatomy": {"meaning": "Organ, tissue or specimen", "examples": ["Gehirn", "subcutanes Fettgewebe", "Urin", "Serum"]},
+    "Finding": {"meaning": "Finding, grade of severity", "examples": ["Normalbefund", "schwere Entgleisung", "Krankheitsgefühl"]},
+    "Intervention": {"meaning": "Measure, therapy", "examples": ["Krankenhausbehandlung", "Spätmahlzeit", "Ausgleich des Kaliumverlustes"]}
+  },
+
+  "predicates": {
+    "IS_A": {"category": "taxonomy", "subject": "any", "object": "same as subject", "meaning": "The subject is a kind of the object", "example": "Acetoacetat → Ketonkörper"},
+    "PART_OF": {"category": "taxonomy", "subject": ["Process", "Anatomy"], "object": ["Process", "Anatomy"], "meaning": "The subject is a step or part of the object"},
+    "CONVERTED_TO": {"category": "metabolism", "subject": ["Substance"], "object": ["Substance"], "meaning": "The subject is turned into the object", "example": "Acetyl-CoA → Acetoacetat"},
+    "PRODUCES": {"category": "metabolism", "subject": ["Process"], "object": ["Substance"], "meaning": "The process yields the substance", "example": "Lipolyse → Fettsäuren"},
+    "CONSUMES": {"category": "metabolism", "subject": ["Process"], "object": ["Substance"], "meaning": "The process uses up the substance", "example": "Citratzyklus → Acetyl-CoA"},
+    "REQUIRES": {"category": "metabolism", "subject": ["Process"], "object": ["Substance"], "meaning": "The process needs the substance to run", "example": "Citratzyklus → Oxalacetat"},
+    "LOCATED_IN": {"category": "location", "subject": ["Process", "Substance"], "object": ["Anatomy"], "meaning": "The subject takes place or is present there", "example": "Lipolyse → subcutanes Fettgewebe"},
+    "USED_IN": {"category": "location", "subject": ["Substance"], "object": ["Anatomy"], "meaning": "The substance is used there", "example": "Ketonkörper → Gehirn"},
+    "EXCRETED_VIA": {"category": "location", "subject": ["Substance"], "object": ["Anatomy"], "meaning": "The substance leaves the body this way", "example": "Aceton → Ausatemluft"},
+    "MEASURES": {"category": "diagnostics", "subject": ["Test"], "object": ["Substance"], "meaning": "The test determines the substance", "example": "Teststreifen → Acetoacetat"},
+    "MEASURED_IN": {"category": "diagnostics", "subject": ["Substance", "Test"], "object": ["Anatomy"], "meaning": "The specimen in which it is measured", "example": "ß-Hydroxybutyrat → Serum"},
+    "INDICATES": {"category": "diagnostics", "subject": ["Substance", "Test", "Finding"], "object": ["Finding", "Condition"], "meaning": "The observation, with its value, points to the object", "example": "ß-Hydroxybutyrat > 3 mmol/l → medizinischer Notfall"},
+    "INTERFERES_WITH": {"category": "diagnostics", "subject": ["Drug", "Substance", "Condition"], "object": ["Test"], "meaning": "The subject can make the result of the test misleading", "example": "SGLT2-Inhibitor → Teststreifen"},
+    "CAUSES": {"category": "causation", "subject": ["Condition", "Process", "Drug", "Substance"], "object": ["Condition", "Process", "Finding"], "meaning": "The subject leads to the object", "example": "Insulinmangel → Ketose"},
+    "INCREASES": {"category": "causation", "subject": ["Condition", "Process", "Drug", "Substance", "Intervention"], "object": ["Substance", "Test", "Process"], "meaning": "The subject raises the level or activity of the object", "example": "Insulinmangel → Blutzucker"},
+    "DECREASES": {"category": "causation", "subject": ["Condition", "Process", "Drug", "Substance", "Intervention"], "object": ["Substance", "Test", "Process"], "meaning": "The subject lowers the level or activity of the object", "example": "Insulinmangel → Glukosestoffwechsel"},
+    "INDICATION_FOR": {"category": "recommendation", "subject": ["Condition", "Finding"], "object": ["Test", "Intervention", "Drug"], "meaning": "In this situation the test, measure or drug is to be used", "example": "Diabetische Ketoazidose → Ausgleich des Flüssigkeitsverlustes"}
+  },
+
+  "modalities": ["muss", "soll", "sollte", "kann"],
+  "operators": ["<", "<=", ">", ">=", "=", "between"],
+
+  "value_constraint": {
+    "operator": {"type": "string", "meaning": "One of the operators. Requires value"},
+    "value": {"type": "number or string", "meaning": "A number, or an ordinal result as written ('++', 'positiv')"},
+    "value_max": {"type": "number or string", "meaning": "Upper end of a range. Required with the operator between, not allowed otherwise"},
+    "unit": {"type": "string", "meaning": "Unit of the value, e.g. mmol/l"},
+    "alt": {"type": "string", "meaning": "The same value in a second unit, as written, e.g. '13,9 mmol/l'"},
+    "approx": {"type": "boolean", "meaning": "true if the source gives the value as approximate ('um oder über 200 mg/dl')"},
+    "duration": {"type": "string", "meaning": "How long the value must hold, in the words of the source ('länger als 6 Stunden')"},
+    "negated": {"type": "boolean", "meaning": "true if the concept must be absent ('kein SGLT2-Inhibitor')"},
+    "qualifier": {"type": "string", "meaning": "The words of the source, if it gives no value ('deutlich erhöht', 'Verdacht')"}
+  },
+
+  "llm_output": {
+    "concepts": {
+      "name": {"type": "string", "required": true, "meaning": "The term of the source in its base form, German. Unique"},
+      "type": {"type": "string", "required": true, "meaning": "One of concept_types"},
+      "aliases": {"type": "list of strings", "meaning": "Abbreviations, spelling variants and inflected or translated forms of the same word (ß-OHB; Zitratzyklus; SGLT2-Hemmer)"},
+      "unconfirmed_aliases": {"type": "list of strings", "meaning": "Other words read as the same concept; a domain expert has to confirm them (Glukosewerte for Blutzucker)"},
+      "normalized_from": {"type": "string", "meaning": "The verbatim phrase of the source, if the source has no noun for the concept ('sich krank fühlt' for Krankheitsgefühl)"}
+    },
+    "statements": {
+      "id": {"type": "string", "required": true, "meaning": "S and three digits. Carries no meaning and is never reused"},
+      "predicate": {"type": "string", "required": true, "meaning": "One of predicates"},
+      "subject": {"type": "object", "required": true, "meaning": "concept: name of the concept; plus optional properties of value_constraint"},
+      "object": {"type": "string", "required": true, "meaning": "Name of the concept. Carries no value"},
+      "conditions": {"type": "list of objects", "meaning": "Like subject. All conditions hold together (AND)"},
+      "modality": {"type": "string", "meaning": "One of modalities: the modal verb of the source sentence, if it has one"},
+      "hedged": {"type": "boolean", "meaning": "true if the source limits the statement without naming a condition (ggf., evtl., meistens, oft, in Einzelfällen, bestimmte); otherwise absent"},
+      "timing": {"type": "string", "meaning": "When the statement applies, in the words of the source ('morgens nüchtern')"},
+      "from_context": {"type": "list of strings", "meaning": "The roles (subject, object, condition) that the quote does not name"},
+      "text": {"type": "string", "required": true, "meaning": "A German sentence close to the source, for reading"},
+      "note": {"type": "string", "meaning": "Remark on a reading that is not obvious. Shown in the viewer, not part of the graph"},
+      "evidence": {"type": "list of objects", "required": true, "meaning": "At least one. segment: ID of the segment; quote: the passage that states it, verbatim and within one text block"}
+    },
+    "not_mapped": {
+      "segment": {"type": "string", "required": true, "meaning": "ID of the segment"},
+      "category": {"type": "string", "required": true, "meaning": "One of log_categories"},
+      "quote": {"type": "string", "required": true, "meaning": "The passage, verbatim"},
+      "reason": {"type": "string", "required": true, "meaning": "Why it is not a statement"}
+    }
+  },
+
+  "log_categories": {
+    "no_predicate": "A relation between concepts that no predicate covers",
+    "signature": "A predicate fits, but not with these concept types",
+    "not_a_relation": "A property without a second concept, or a claim about another statement",
+    "not_extracted": "Excluded by the extraction rules, e.g. navigation or content that exists only in an image"
+  },
+
+  "nodes": {
+    "Domain": {"layer": "Structure", "content_from": "code", "meaning": "Subject area", "properties": {"title": "Fixed name"}},
+    "Course": {"layer": "Structure", "content_from": "code", "meaning": "One e-learning module", "properties": {"title": "Name of the export"}},
+    "Section": {"layer": "Structure", "content_from": "code", "meaning": "Scene of the export", "properties": {"title": "Menu title", "chapter": "Number, chapters only"}},
+    "Slide": {"layer": "Structure", "content_from": "code", "meaning": "Slide", "properties": {"title": "Menu title, else the first line of the base layer", "number": "Chapter and position, content slides only"}},
+    "Segment": {"layer": "Structure", "content_from": "code", "meaning": "Smallest citable unit of a slide: its base layer or one pop-up", "properties": {"kind": "base or popup", "title": "Slide title for a base layer, button label for a pop-up", "text": "Cleaned text in reading order. Not in the committed graph"}},
+    "Concept": {"layer": "Content", "content_from": "llm", "meaning": "A medical term the material makes a statement about. Belongs to no course", "properties": {"name": "From llm_output", "type": "From llm_output", "aliases": "From llm_output", "unconfirmed_aliases": "From llm_output", "normalized_from": "From llm_output"}},
+    "Statement": {"layer": "Content", "content_from": "llm", "meaning": "One citable claim: one predicate that relates one subject to one object, under zero or more conditions", "properties": {"predicate": "From llm_output", "category": "Derived: category of the predicate", "label": "Derived: subject PREDICATE object", "text": "From llm_output", "modality": "From llm_output", "hedged": "From llm_output", "timing": "From llm_output", "from_context": "From llm_output"}}
+  },
+
+  "edges": {
+    "CONTAINS": {"category": "hierarchy", "content_from": "code", "connects": [["Domain", "Course"], ["Course", "Section"], ["Section", "Slide"], ["Slide", "Segment"]], "per_source_node": "any number", "properties": {"order": "Position in reading order, from 1"}, "meaning": "Structure and reading order. Every target has exactly one parent"},
+    "SUBJECT": {"category": "role", "content_from": "llm", "connects": [["Statement", "Concept"]], "per_source_node": "exactly 1", "properties": "value_constraint", "meaning": "What the statement is about"},
+    "OBJECT": {"category": "role", "content_from": "llm", "connects": [["Statement", "Concept"]], "per_source_node": "exactly 1", "properties": {}, "meaning": "What the predicate relates the subject to"},
+    "CONDITION": {"category": "role", "content_from": "llm", "connects": [["Statement", "Concept"]], "per_source_node": "0 or more", "properties": "value_constraint", "meaning": "When the statement holds. All conditions hold together (AND)"},
+    "EVIDENCE": {"category": "link", "content_from": "llm", "connects": [["Statement", "Segment"]], "per_source_node": "1 or more", "properties": {"quote": "The passage that states it, verbatim"}, "meaning": "The passage that states it"},
+    "MENTIONS": {"category": "link", "content_from": "code", "connects": [["Segment", "Concept"]], "per_source_node": "any number", "properties": {}, "meaning": "Index: the segment names the concept. Matched on name, aliases and normalized_from as whole words"}
+  }
+}

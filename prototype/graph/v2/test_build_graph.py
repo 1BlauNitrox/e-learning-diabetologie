@@ -174,11 +174,17 @@ class PrototypeGraphTest(unittest.TestCase):
     def label(self, node_id):
         return self.nodes[node_id]["labels"][1]
 
-    def test_node_types_belong_to_exactly_one_layer(self):
-        layers = {"Structure": {"Domain", "Course", "Section", "Slide", "Segment"}, "Content": {"Concept", "Statement"}}
+    def test_nodes_and_edges_follow_the_model(self):
+        model = build_graph.MODEL
         for node in self.nodes.values():
             layer, label = node["labels"]
-            self.assertIn(label, layers[layer])
+            self.assertEqual(layer, model["nodes"][label]["layer"])
+            self.assertLessEqual(set(node["props"]), set(model["nodes"][label]["properties"]))
+        for e in self.edges:
+            edge = model["edges"][e["type"]]
+            self.assertIn([self.label(e["from"]), self.label(e["to"])], edge["connects"])
+            properties = model["value_constraint"] if edge["properties"] == "value_constraint" else edge["properties"]
+            self.assertLessEqual(set(e["props"]), set(properties))
 
     def test_structure_layer_is_a_tree_of_the_whole_module(self):
         counts = Counter(n["labels"][1] for n in self.nodes.values() if n["labels"][0] == "Structure")
@@ -188,25 +194,13 @@ class PrototypeGraphTest(unittest.TestCase):
             if node["labels"][0] == "Structure":
                 self.assertEqual(parents[node_id], 0 if self.label(node_id) == "Domain" else 1)
 
-    def test_edges_connect_only_the_node_types_of_the_model(self):
-        allowed = {"SUBJECT": ("Statement", "Concept"), "OBJECT": ("Statement", "Concept"),
-                   "CONDITION": ("Statement", "Concept"), "EVIDENCE": ("Statement", "Segment"),
-                   "MENTIONS": ("Segment", "Concept")}
-        order = ["Domain", "Course", "Section", "Slide", "Segment"]
-        for e in self.edges:
-            ends = (self.label(e["from"]), self.label(e["to"]))
-            if e["type"] == "CONTAINS":
-                self.assertEqual(order.index(ends[0]) + 1, order.index(ends[1]))
-            else:
-                self.assertEqual(ends, allowed[e["type"]])
-
     def test_every_statement_has_one_subject_one_object_and_evidence(self):
         roles = Counter((e["from"], e["type"]) for e in self.edges)
         for node_id, node in self.nodes.items():
             if self.label(node_id) == "Statement":
                 self.assertEqual((roles[node_id, "SUBJECT"], roles[node_id, "OBJECT"]), (1, 1))
                 self.assertGreaterEqual(roles[node_id, "EVIDENCE"], 1)
-                self.assertEqual(node["props"]["category"], build_graph.PREDICATES[node["props"]["predicate"]][0])
+                self.assertEqual(node["props"]["category"], build_graph.PREDICATES[node["props"]["predicate"]]["category"])
 
     def test_every_concept_is_linked_to_its_source_through_a_statement(self):
         linked = {e["to"] for e in self.edges if e["type"] in ("SUBJECT", "OBJECT", "CONDITION")}
